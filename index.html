@@ -85,6 +85,11 @@ nav .sep{width:1px;height:32px;background:var(--line);flex:none;margin:0 4px}
 #md .more li.mk{list-style:none;margin-left:0;padding:6px 10px;border-left:4px solid var(--amb);background:#F2A93B14;border-radius:0 8px 8px 0}
 #md .more p.own{padding:6px 10px;border-left:4px solid #C9A7FF;background:#C9A7FF14;border-radius:0 8px 8px 0}
 #md .more .tip{margin-top:8px}
+#md.wide{max-width:min(1200px,96vw)}#md .mmap{overflow:auto;background:#0B1526;border-radius:14px;margin-top:10px;max-height:70vh}#md .mmap svg{width:100%;height:auto;min-width:760px;display:block}
+#md .more mark{background:#F2A93B55;box-shadow:inset 0 -3px 0 #F2A93B;color:#fff;border-radius:3px;cursor:pointer}
+#md .rzbar{position:sticky;bottom:-28px;background:var(--panel);padding:10px 0;display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);margin-top:8px}
+#md .rzbar .btn:disabled{opacity:.45}
+#md p.sm2{font-size:15px;margin-top:4px}
 #md .more{margin-top:16px;border-top:2px solid var(--line);padding-top:8px}
 #md .more h3{font:600 20px 'Fredoka',sans-serif;margin:16px 0 6px;color:var(--amb)}
 #md .more li{margin:6px 0 6px 20px;font-size:17px}
@@ -101,7 +106,7 @@ nav .sep{width:1px;height:32px;background:var(--line);flex:none;margin:0 4px}
 <body>
 <header>
 <h1>El año de la Tierra<small>4.540 millones de años en 365 días</small></h1>
-<div class="sw"><input id="q" type="search" placeholder="Busca: fuego, rueda, Netflix, Luna…" autocomplete="off" aria-label="Buscar un hito"><div id="res" role="listbox"></div></div>
+<div class="sw"><input id="q" type="search" placeholder="Buscar" autocomplete="off" aria-label="Buscar un hito"><div id="res" role="listbox"></div></div>
 <button class="btn ghost" id="board" style="display:none">Propuestas</button><button class="btn ghost" id="tabs">★ <span class="lg">Mis tablones</span><span class="sh">Tablones</span></button><button class="btn ghost" id="cats">Categorías</button><button class="btn" id="add">+ Añadir<span class="lg"> acontecimiento</span></button>
 </header>
 <div id="read" aria-live="polite"><span id="rt">1 ene – 31 dic</span><span id="rr"></span><span id="re"></span></div>
@@ -1046,7 +1051,7 @@ const p2=n=>String(n).padStart(2,'0'),p3=n=>String(n).padStart(3,'0');
 function fmtCos(t,prec){const c=cal(t);const dt=c.d+' '+MS[c.m];
   if(prec==='d')return dt; const hm=p2(c.h)+':'+p2(c.mi); if(prec==='m')return dt+', '+hm;
   const hms=hm+':'+p2(c.s); if(prec==='s')return dt+', '+hms; return dt+', '+hms+'.'+p3(c.ms)}
-function fmtLeft(t){let r=YS-t;const L=' de llegar a medianoche';if(r<=0.0005)return 'justo a medianoche';
+function fmtLeft(t){let r=YS-t;const L=' de llegar al presente';if(r<=0.0005)return 'justo en el presente';
   if(r<1)return 'a '+nf(r,3)+' segundos'+L;
   if(r<60)return 'a '+nf(r,1)+' segundos'+L;
   if(r<3600)return 'a '+Math.round(r/60)+' minutos'+L;
@@ -1234,7 +1239,7 @@ function focusSpan(e){let gap=Infinity;for(const o of EV){if(o===e)continue;cons
   let s=Math.min(YS*1.04,Math.max(MIN_SPAN*2,gap*10,(YS-e.t)*0.6));if(e.t>=YS-0.001)s=1.04;return s}
 function goTo(e,open=true){closeModal();select(e);flyTo(e.t,focusSpan(e),()=>{select(e);if(open)openEvent(e)})}
 const ov=document.getElementById('ov'),md=document.getElementById('md');
-function openModal(html){md.dataset.view='';md.innerHTML='<button class="x" aria-label="Cerrar">×</button>'+html;ov.style.display='flex';md.querySelector('.x').onclick=closeModal;md.scrollTop=0;setTimeout(()=>md.querySelector('.x').focus(),30)}
+function openModal(html){md.dataset.view='';md.classList.remove('wide');md.innerHTML='<button class="x" aria-label="Cerrar">×</button>'+html;ov.style.display='flex';md.querySelector('.x').onclick=closeModal;md.scrollTop=0;setTimeout(()=>md.querySelector('.x').focus(),30)}
 function closeModal(){ov.style.display='none'}
 ov.addEventListener('pointerdown',e=>{if(e.target===ov)closeModal()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
@@ -1246,12 +1251,12 @@ function bindLis(){md.querySelectorAll('.li').forEach(b=>b.onclick=()=>{const e=
 async function openEvent(e){
   const [a,b]=neighbors(e.t,1);
   let by='';if(e.approved&&e.by){by='<p><b>Añadido por:</b> '+esc(e.by)+'</p>'}
-  openModal(chips(e)+'<h2>'+esc(e.title)+'</h2><div class="big">'+esc(fmtCos(e.t,'ms'))+'</div><p class="soft">'+esc(fmtLeft(e.t))+'</p>'+
-    '<p><b>Fecha real:</b> '+esc(e.label)+(e.ya<10000&&e.ya>=1?' · hace '+nf(Math.round(e.ya))+' años':'')+'</p>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+by+
+  openModal(chips(e)+'<h2>'+esc(e.title)+'</h2><div class="big">Fecha real: '+esc(e.label)+(e.ya<10000&&e.ya>=1?' (hace '+nf(Math.round(e.ya))+' años)':'')+'</div>'+
+    '<p class="soft sm2">Fecha del año de la Tierra: '+esc(fmtCos(e.t,'ms'))+' ('+esc(fmtLeft(e.t))+')</p>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+by+
     '<p class="soft">Eón '+esc(findBand(EONS,e.ya)[2])+' · '+esc(findBand(PERS,e.ya)[2])+'</p>'+
-    '<div class="row"><button class="btn sm" id="mgo">Ver en la línea</button>'+(e.own?'<button class="btn sm ghost" id="mtab">Abrir mi tablón</button>':(SABER[e.title]||window.claude?'<button class="btn sm ghost" id="mmore">'+(getRz(e)?'Saber más y mi resumen':'Saber más y curiosidades')+'</button>':'')+'<button class="btn sm ghost" id="msave">'+(inBoards(e).length?'★ Guardado':'☆ Guardar')+'</button>')+(e.approved&&isOwner?'<button class="btn sm ghost" id="mdel">Borrar</button>':'')+'</div><div id="savebox" style="display:none"></div><div id="more"></div>'+
+    '<div class="row"><button class="btn sm" id="mgo">Ver en la línea</button>'+(e.own?'<button class="btn sm ghost" id="mtab">Abrir mi tablón</button>':(SABER[e.title]||window.claude?'<button class="btn sm ghost" id="mmore">'+(getRz(e)?'Saber más y mi resumen':'Saber más y curiosidades')+'</button>':'')+'<button class="btn sm ghost" id="msave">'+(inBoards(e).length?'★ Guardado':'☆ Guardar')+'</button><button class="btn sm ghost" id="mmap">Mapa mental</button>')+(e.approved&&isOwner?'<button class="btn sm ghost" id="mdel">Borrar</button>':'')+'</div><div id="savebox" style="display:none"></div><div id="more"></div>'+
     (a.length||b.length?'<p class="soft" style="margin-top:20px">Justo antes y después</p>'+a.map(liHtml).join('')+b.map(liHtml).join(''):''));
-  md.querySelector('#mgo').onclick=()=>goTo(e,false);if(e.own)md.querySelector('#mtab').onclick=()=>openTab(e.board);else{const mm=md.querySelector('#mmore');if(mm)mm.onclick=()=>more(e);md.querySelector('#msave').onclick=()=>saveBox(e)}bindLis();
+  md.querySelector('#mgo').onclick=()=>goTo(e,false);if(e.own)md.querySelector('#mtab').onclick=()=>openTab(e.board);else{const mm=md.querySelector('#mmore');if(mm)mm.onclick=()=>more(e);md.querySelector('#msave').onclick=()=>saveBox(e);md.querySelector('#mmap').onclick=()=>mindMap([e])}bindLis();
   const del=md.querySelector('#mdel');if(del)del.onclick=()=>removeAporte(e);
 }
 function openList(arr){arr=arr.slice().sort((x,y)=>x.t-y.t||y.ya-x.ya);openModal('<h2>'+arr.length+' acontecimientos aquí</h2><p class="soft">Ordenados de más antiguo a más reciente.</p>'+arr.map(liHtml).join(''));
@@ -1358,37 +1363,88 @@ async function more(e){const box=md.querySelector('#more'),btn=md.querySelector(
   catch(err){btn.disabled=false;btn.textContent='Saber más y curiosidades';box.innerHTML='';const p=document.createElement('p');p.className='soft';p.textContent=err&&err.code==='rate_limited'?'Ahora mismo hay muchas peticiones. Prueba en un momento.':err&&err.code==='not_granted'?'No se ha dado permiso para escribir la explicación.':'No se pudo preparar la explicación.';box.appendChild(p)}}
 
 
-/* resumen: the reader underlines sentences or writes their own, saved on this device */
+/* resumen: the reader selects any piece of the text and underlines it; saved on this device */
 const rzKey=e=>'resumen:'+e.id;
-function getRz(e){try{const v=JSON.parse(localStorage.getItem(rzKey(e))||'null');if(v&&(Array.isArray(v.hl)&&v.hl.length||v.txt))return v}catch(_){}return null}
-function units(text){const out=[];String(text).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(par=>{
-  if(/^curiosidades$|^anécdotas|^sabías/i.test(par)){out.push({h:par});return}
-  const li=/^[-•*]/.test(par);par=par.replace(/^[-•*]\s*/,'').replace(/\*\*/g,'');
-  const ss=li?[par]:par.split(/(?<=[.!?…»])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«"0-9])/);out.push({p:ss,li})});
-  let k=0;out.forEach(u=>{if(u.p)u.ix=u.p.map(()=>k++)});return out}
-function resumen(e,text){const box=md.querySelector('#more');if(!box)return;const U=units(text);let mode=getRz(e)?'mine':'full';
-  const flat=[];U.forEach(u=>{if(u.p)u.p.forEach((x,j)=>flat[u.ix[j]]=x)});
-  const paint=()=>{const saved=(mode==='make'&&draft)||getRz(e)||{hl:[],txt:''};
+function getRz(e){try{const v=JSON.parse(localStorage.getItem(rzKey(e))||'null');if(v&&v.v===2&&(v.r&&v.r.length||v.txt))return v}catch(_){}return null}
+function paras(text){return String(text).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(par=>/^curiosidades$|^anécdotas|^sabías/i.test(par)?{k:'h',t:par}:/^[-•*]/.test(par)?{k:'li',t:par.replace(/^[-•*]\s*/,'').replace(/\*\*/g,'')}:{k:'p',t:par.replace(/\*\*/g,'')})}
+function plainOf(P){let o=0;P.forEach(p=>{p.o=o;o+=p.t.length+1});return P.map(p=>p.t).join('\n')}
+function mergeR(r){r=r.filter(x=>x[1]>x[0]).sort((a,b)=>a[0]-b[0]);const m=[];for(const x of r){const l=m[m.length-1];if(l&&x[0]<=l[1])l[1]=Math.max(l[1],x[1]);else m.push([x[0],x[1]])}return m}
+function rzFragments(e,text){const v=getRz(e);if(!v)return {f:[],txt:''};const P=paras(text);const plain=plainOf(P);return {f:(v.r||[]).map(([a,b])=>plain.slice(a,b).replace(/\s+/g,' ').trim()).filter(Boolean),txt:v.txt||''}}
+function resumen(e,text){const box=md.querySelector('#more');if(!box)return;const P=paras(text);const plain=plainOf(P);let mode=getRz(e)?'mine':'full';let draft=null,sel=null;
+  const markup=(p,R)=>{let h='',pos=p.o;const end=p.o+p.t.length;for(const [a,b] of R){if(b<=pos||a>=end)continue;const s0=Math.max(a,pos),s1=Math.min(b,end);h+=esc(plain.slice(pos,s0))+'<mark data-a="'+a+'">'+esc(plain.slice(s0,s1))+'</mark>';pos=s1}return h+esc(plain.slice(pos,end))};
+  const paint=()=>{const saved=(mode==='make'&&draft)||getRz(e)||{r:[],txt:''};
     let h='<div class="seg rz"><button type="button" data-m="full"'+(mode==='full'?' class="on"':'')+'>Todo el texto</button><button type="button" data-m="make"'+(mode==='make'?' class="on"':'')+'>Hacer el resumen</button><button type="button" data-m="mine"'+(mode==='mine'?' class="on"':'')+'>Ver mi resumen</button></div><div class="more">';
-    if(mode==='full'){U.forEach(u=>{h+=u.h?'<h3>'+esc(u.h)+'</h3>':(u.li?'<li>':'<p>')+esc(u.p.join(' '))+(u.li?'</li>':'</p>')})}
-    else if(mode==='make'){const on=new Set(saved.hl);h+='<p class="soft tip">Toca las frases más importantes para subrayarlas. Vuelve a tocar para quitarlas.</p>';
-      U.forEach(u=>{if(u.h){h+='<h3>'+esc(u.h)+'</h3>';return}h+=(u.li?'<li>':'<p>')+u.p.map((x,j)=>'<span class="s'+(on.has(u.ix[j])?' on':'')+'" data-i="'+u.ix[j]+'">'+esc(x)+'</span>').join(' ')+(u.li?'</li>':'</p>')});
-      h+='<label for="rzT">Con tus palabras (opcional)</label><textarea id="rzT" maxlength="2000" placeholder="Escribe aquí tu resumen…">'+esc(saved.txt||'')+'</textarea><div class="row"><button class="btn sm" id="rzS">Guardar resumen</button><button class="btn sm ghost" id="rzD">Borrar</button></div><p class="soft" id="rzM"></p>'}
+    if(mode==='full')P.forEach(p=>{h+=p.k==='h'?'<h3>'+esc(p.t)+'</h3>':'<'+p.k+'>'+esc(p.t)+'</'+p.k+'>'});
+    else if(mode==='make'){const R=mergeR(saved.r||[]);h+='<p class="soft tip">Selecciona con el dedo o el ratón el trozo que quieras y pulsa «Subrayar». Para quitar un subrayado, tócalo.</p><div id="rzX">';
+      P.forEach(p=>{h+=p.k==='h'?'<h3>'+esc(p.t)+'</h3>':'<'+p.k+' data-o="'+p.o+'">'+markup(p,R)+'</'+p.k+'>'});
+      h+='</div><div class="rzbar"><button class="btn sm" id="rzU" disabled>Subrayar</button><span class="soft" id="rzM"></span></div><label for="rzT">Con tus palabras (opcional)</label><textarea id="rzT" maxlength="2000" placeholder="Escribe aquí tu resumen…">'+esc(saved.txt||'')+'</textarea><div class="row"><button class="btn sm" id="rzS">Guardar resumen</button><button class="btn sm ghost" id="rzD">Borrar todo</button></div>'}
     else{const v=getRz(e);if(!v)h+='<p>Todavía no has hecho el resumen de este hito.</p><div class="row"><button class="btn sm" id="rzGo">Hacer el resumen</button></div>';
-      else{h+='<h3>Mi resumen</h3>';if(v.hl.length)h+=v.hl.slice().sort((a,b)=>a-b).filter(i=>flat[i]).map(i=>'<li class="mk">'+esc(flat[i])+'</li>').join('');if(v.txt)h+=v.txt.split(/\n+/).filter(Boolean).map(x=>'<p class="own">'+esc(x)+'</p>').join('');
-        h+='<p class="soft">Guardado en este dispositivo'+(v.at?' el '+new Date(v.at).toLocaleDateString('es-ES',{day:'numeric',month:'long'}):'')+'.</p><div class="row"><button class="btn sm ghost" id="rzGo">Cambiarlo</button></div>'}}
+      else{const F=rzFragments(e,text);h+='<h3>Mi resumen</h3>'+F.f.map(x=>'<li class="mk">'+esc(x)+'</li>').join('')+(F.txt?F.txt.split(/\n+/).filter(Boolean).map(x=>'<p class="own">'+esc(x)+'</p>').join(''):'');
+        h+='<p class="soft">Guardado en este dispositivo'+(v.at?' el '+new Date(v.at).toLocaleDateString('es-ES',{day:'numeric',month:'long'}):'')+'.</p><div class="row"><button class="btn sm ghost" id="rzGo">Cambiarlo</button><button class="btn sm ghost" id="rzMap">Hacer mapa mental</button></div>'}}
     box.innerHTML=h+'</div>';
-    box.querySelectorAll('.rz button').forEach(b=>b.onclick=()=>{if(mode==='make')keep();mode=b.dataset.m;paint()});
+    box.querySelectorAll('.rz button').forEach(b=>b.onclick=()=>{if(mode==='make')draft=cur();mode=b.dataset.m;paint()});
     const go=box.querySelector('#rzGo');if(go)go.onclick=()=>{mode='make';paint()};
-    box.querySelectorAll('.s').forEach(sp=>sp.onclick=()=>{sp.classList.toggle('on');const m=box.querySelector('#rzM');if(m)m.textContent='Sin guardar'});
-    const ta=box.querySelector('#rzT');if(ta)ta.oninput=()=>{box.querySelector('#rzM').textContent='Sin guardar'};
-    const sv=box.querySelector('#rzS');if(sv)sv.onclick=()=>{save();draft=null;mode='mine';paint()};
-    const dl=box.querySelector('#rzD');if(dl)dl.onclick=()=>{try{localStorage.removeItem(rzKey(e))}catch(_){}draft=null;paint()}};
-  let draft=null;
-  const cur=()=>({hl:[...box.querySelectorAll('.s.on')].map(x=>+x.dataset.i),txt:(box.querySelector('#rzT')?.value||'').trim()});
-  const keep=()=>{draft=cur()};
-  const save=()=>{const v=cur();if(!v.hl.length&&!v.txt){try{localStorage.removeItem(rzKey(e))}catch(_){}return}v.at=Date.now();try{localStorage.setItem(rzKey(e),JSON.stringify(v))}catch(_){}};
+    const mp=box.querySelector('#rzMap');if(mp)mp.onclick=()=>mindMap([e]);
+    if(mode!=='make')return;
+    const X=box.querySelector('#rzX'),U=box.querySelector('#rzU'),M=box.querySelector('#rzM');
+    const offAt=(node,off)=>{const el=(node.nodeType===1?node:node.parentNode).closest('[data-o]');if(!el||!X.contains(el))return null;const r=document.createRange();r.setStart(el,0);r.setEnd(node,off);return +el.dataset.o+r.toString().length};
+    const onSel=()=>{const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount){sel=null;U.disabled=true;return}const r=s.getRangeAt(0);const a=offAt(r.startContainer,r.startOffset),b=offAt(r.endContainer,r.endOffset);
+      if(a==null||b==null||b<=a){sel=null;U.disabled=true;return}sel=[a,b];U.disabled=false};
+    document.onselectionchange=()=>{if(box.isConnected&&mode==='make')onSel()};
+    U.addEventListener('pointerdown',ev=>ev.preventDefault());U.addEventListener('mousedown',ev=>ev.preventDefault());
+    U.onclick=()=>{if(!sel)return;let [a0,b0]=sel;const W=/[\p{L}\p{N}]/u;while(a0>0&&W.test(plain[a0-1])&&W.test(plain[a0]))a0--;while(b0<plain.length&&W.test(plain[b0])&&W.test(plain[b0-1]))b0++;const d=cur();d.r=mergeR([...d.r,[a0,b0]]);draft=d;getSelection().removeAllRanges();sel=null;paint();box.querySelector('#rzM').textContent='Sin guardar'};
+    X.querySelectorAll('mark').forEach(m=>m.onclick=()=>{const s=getSelection();if(s&&!s.isCollapsed)return;const a=+m.dataset.a;const d=cur();d.r=d.r.filter(x=>x[0]!==a);draft=d;paint();box.querySelector('#rzM').textContent='Sin guardar'});
+    box.querySelector('#rzT').oninput=()=>{M.textContent='Sin guardar'};
+    box.querySelector('#rzS').onclick=()=>{const v=cur();try{if(!v.r.length&&!v.txt)localStorage.removeItem(rzKey(e));else localStorage.setItem(rzKey(e),JSON.stringify({v:2,r:v.r,txt:v.txt,at:Date.now()}))}catch(_){}draft=null;mode='mine';paint()};
+    box.querySelector('#rzD').onclick=()=>{try{localStorage.removeItem(rzKey(e))}catch(_){}draft={r:[],txt:''};paint()}};
+  const cur=()=>{const X=box.querySelector('#rzX');const R=X?mergeR([...new Set([...X.querySelectorAll('mark')].map(m=>+m.dataset.a))].map(a=>{const base=(draft||getRz(e)||{r:[]}).r.find(x=>x[0]===a);return base}).filter(Boolean)):[];return {r:R,txt:(box.querySelector('#rzT')?.value||'').trim()}};
   paint()}
+
+/* mapas mentales: one event, or several chosen from a board */
+function saberParts(e){const t=SABER[e.title]||'';const [body,cur]=t.split('\nCuriosidades\n');return {body:(body||'').split('\n').filter(Boolean),cur:(cur||'').split('\n').map(x=>x.replace(/^•\s*/,'')).filter(Boolean)}}
+const firstSent=t=>{const m=String(t).match(/^.+?[.!?](?=\s|$)/);return m?m[0]:t};
+const clip=(t,n)=>{t=String(t).replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t};
+function mapOne(e){const S=saberParts(e),F=rzFragments(e,SABER[e.title]||'');const [a,b]=neighbors(e.t,1);const B=[];
+  B.push({t:'Cuándo',l:[e.label+(e.ya<10000&&e.ya>=1?' (hace '+nf(Math.round(e.ya))+' años)':''),'Año de la Tierra: '+fmtCos(e.t,'s')]});
+  if(e.desc)B.push({t:'Qué pasó',l:[e.desc]});
+  if(F.f.length||F.txt)B.push({t:'Mi resumen',l:[...F.f.slice(0,5),...(F.txt?[F.txt]:[])]});
+  else if(S.body.length)B.push({t:'Lo importante',l:S.body.slice(0,3).map(firstSent)});
+  if(S.cur.length)B.push({t:'Curiosidades',l:S.cur.slice(0,3)});
+  const nb=[...a.map(x=>'Antes: '+x.title),...b.map(x=>'Después: '+x.title)];if(nb.length)B.push({t:'Antes y después',l:nb});
+  return {c:e.title,B}}
+function mapMany(list,name){list=list.slice().sort((x,y)=>x.t-y.t||y.ya-x.ya);return {c:name,B:list.map((e,i)=>{const F=rzFragments(e,SABER[e.title]||'');const S=saberParts(e);
+  return {t:(i+1)+'. '+e.title,l:[e.label,...(F.f.length?F.f.slice(0,2):[e.desc||firstSent(S.body[0]||'')]).filter(Boolean)]}})}}
+function mindMap(list,name){const D=list.length===1?mapOne(list[0]):mapMany(list,name||'Mi mapa');
+  const cv2=document.createElement('canvas').getContext('2d');const FONT='"Nunito Sans",Arial,sans-serif';
+  const wrap=(t,w,f)=>{cv2.font=f;const words=clip(t,170).split(' ');const L=[];let line='';for(const wd of words){const tt=line?line+' '+wd:wd;if(cv2.measureText(tt).width>w&&line){L.push(line);line=wd}else line=tt}if(line)L.push(line);return L};
+  const PAL=['#F2A93B','#3FB6A8','#E07A5F','#8FB3FF','#C9A7FF','#9BE89B','#FF92B4','#7FD8E8'];
+  const CW=220,BW=190,LW=250,LH=18,PAD=10,GAP=10,BG=26;
+  const cL=wrap(D.c,CW-24,'700 18px '+FONT),cH=cL.length*22+24;
+  const bs=D.B.map((b,i)=>{const bl=wrap(b.t,BW-2*PAD,'800 15px '+FONT);const bh=bl.length*LH+2*PAD;const leaves=b.l.map(x=>{const ll=wrap(x,LW-2*PAD,'600 13px '+FONT);return {ll,h:ll.length*16+2*PAD-2}});
+    const lh=leaves.reduce((s,x)=>s+x.h,0)+GAP*Math.max(0,leaves.length-1);return {b,bl,bh,leaves,blk:Math.max(bh,lh),col:PAL[i%PAL.length],side:i<Math.ceil(D.B.length/2)?1:-1}});
+  const sides={1:bs.filter(x=>x.side===1),'-1':bs.filter(x=>x.side===-1).reverse()};const sh=k=>sides[k].reduce((s,x)=>s+x.blk,0)+BG*Math.max(0,sides[k].length-1);
+  const H=Math.max(cH,sh(1),sh(-1))+60;const bx=CW/2+70,lx=bx+BW+50,Wd=2*(lx+LW)+40;const cx=Wd/2,cy=H/2;
+  let svg='';const T=(x,y,lines,f,fill,anchor,lh)=>lines.map((l,i)=>'<text x="'+x+'" y="'+(y+i*lh)+'" font-family=\'Nunito Sans, Arial, sans-serif\' font-size="'+f[0]+'" font-weight="'+f[1]+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(l)+'</text>').join('');
+  for(const k of [1,-1]){let y=cy-sh(k)/2;for(const x of sides[k]){const byc=y+x.blk/2;const bX=cx+k*bx,bL=k===1?bX:bX-BW;
+      svg+='<path d="M'+cx+' '+cy+' C'+(cx+k*(bx*0.55))+' '+cy+' '+(cx+k*(bx*0.45))+' '+byc+' '+bX+' '+byc+'" stroke="'+x.col+'" stroke-width="4" fill="none"/>';
+      let ly=byc-(x.leaves.reduce((s,q)=>s+q.h,0)+GAP*Math.max(0,x.leaves.length-1))/2;
+      for(const q of x.leaves){const lyc=ly+q.h/2,lX=cx+k*lx,lL=k===1?lX:lX-LW;const bEnd=cx+k*(bx+BW);
+        svg+='<path d="M'+bEnd+' '+byc+' C'+(bEnd+k*25)+' '+byc+' '+(lX-k*25)+' '+lyc+' '+lX+' '+lyc+'" stroke="'+x.col+'" stroke-width="2" fill="none" opacity=".8"/>';
+        svg+='<rect x="'+lL+'" y="'+ly+'" width="'+LW+'" height="'+q.h+'" rx="10" fill="#13223A" stroke="'+x.col+'" stroke-opacity=".55"/>'+T(lL+PAD,ly+PAD+11,q.ll,[13,600],'#E9EEF5','start',16);ly+=q.h+GAP}
+      svg+='<rect x="'+bL+'" y="'+(byc-x.bh/2)+'" width="'+BW+'" height="'+x.bh+'" rx="12" fill="'+x.col+'"/>'+T(bL+BW/2,byc-x.bh/2+PAD+13,x.bl,[15,800],'#14213D','middle',LH);
+      y+=x.blk+BG}}
+  svg+='<rect x="'+(cx-CW/2)+'" y="'+(cy-cH/2)+'" width="'+CW+'" height="'+cH+'" rx="18" fill="#F3F0E8"/>'+T(cx,cy-cH/2+12+17,cL,[18,700],'#14213D','middle',22);
+  const full='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+Wd+' '+H+'" width="'+Wd+'" height="'+H+'"><rect width="100%" height="100%" fill="#0B1526"/>'+svg+'</svg>';
+  openModal('<span class="chip">Mapa mental</span><h2>'+esc(D.c)+'</h2><p class="soft">'+(list.length===1?'Hecho con la ficha'+(getRz(list[0])?' y tu resumen':'')+'. Si subrayas otras frases en «Hacer el resumen», el mapa cambia.':'Un hito por rama, en orden de más antiguo a más reciente.')+'</p><div class="mmap">'+full+'</div><div class="row"><button class="btn sm" id="mmPng">Guardar como imagen</button>'+(list.length===1?'<button class="btn sm ghost" id="mmBack">Volver a la ficha</button>':'')+'</div>');
+  md.classList.add('wide');
+  const back=md.querySelector('#mmBack');if(back)back.onclick=()=>openEvent(list[0]);
+  md.querySelector('#mmPng').onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=2;c.width=Wd*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(img,0,0);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mapa-'+slug(D.c)+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(full)}}
+function pickForMap(b){const ev=boardEvents(b);if(!ev.length)return;
+  openModal('<span class="chip">Mapa mental</span><h2>'+esc(b.name)+'</h2><p class="soft">Elige los hitos que quieras juntar en el mapa (hasta 8).</p><div class="cg" id="mmL">'+ev.map((e,i)=>'<button type="button" class="cb'+(i<8?' on':'')+'" data-id="'+esc(e.id)+'"><span>'+esc(e.title)+'</span><small>'+esc(e.label)+'</small></button>').join('')+'</div><p class="soft" id="mmN"></p><div class="row"><button class="btn sm" id="mmGo">Hacer el mapa</button><button class="btn sm ghost" id="mmB">Volver al tablón</button></div>');
+  const L=md.querySelector('#mmL'),N=md.querySelector('#mmN');const cnt=()=>{const n=L.querySelectorAll('.cb.on').length;N.textContent=n+' elegidos'+(n>8?' (máximo 8)':'');md.querySelector('#mmGo').disabled=!n||n>8};
+  L.querySelectorAll('.cb').forEach(c=>c.onclick=()=>{c.classList.toggle('on');cnt()});cnt();
+  md.querySelector('#mmB').onclick=()=>openTab(b.id);
+  md.querySelector('#mmGo').onclick=()=>{const ids=[...L.querySelectorAll('.cb.on')].map(c=>c.dataset.id);mindMap(ev.filter(e=>ids.includes(e.id)),b.name)}}
 
 /* when widget (shared) */
 const WHEN_HTML='<label>¿Cuándo?</label><div class="seg"><button id="mF" class="on" type="button">Fecha</button><button id="mA" type="button">Hace…</button></div>'+
@@ -1454,7 +1510,7 @@ function openTabs(){
   md.querySelector('#impGo').onclick=()=>{const b=decB(md.querySelector('#imp').value);if(!b){md.querySelector('#impM').textContent='Ese código no parece válido. Cópialo entero.';return}openTab(importB(b).id)}}
 function openTab(id,keepScroll){const b=bOf(id);if(!b)return openTabs();const ev=boardEvents(b);const st=md.scrollTop;
   openModal('<span class="chip">Tablón</span><h2>'+esc(b.name)+'</h2>'+
-    '<div class="row" style="margin-top:0"><button class="btn sm" id="tView">Ver en la línea</button><button class="btn sm ghost" id="tShare">Compartir</button><button class="btn sm ghost" id="tRen">Renombrar</button><button class="btn sm ghost" id="tDel">Borrar tablón</button><button class="btn sm ghost" id="tBack">Todos mis tablones</button></div><div id="tBox"></div>'+
+    '<div class="row" style="margin-top:0"><button class="btn sm" id="tView">Ver en la línea</button><button class="btn sm ghost" id="tMap">Mapa mental</button><button class="btn sm ghost" id="tShare">Compartir</button><button class="btn sm ghost" id="tRen">Renombrar</button><button class="btn sm ghost" id="tDel">Borrar tablón</button><button class="btn sm ghost" id="tBack">Todos mis tablones</button></div><div id="tBox"></div>'+
     '<p class="soft" style="margin-top:18px">'+(ev.length?'En orden, de más antiguo a más reciente:':'Está vacío. Busca abajo lo que quieras añadir, o abre cualquier hito de la línea y pulsa «☆ Guardar».')+'</p>'+
     ev.map(e=>'<div class="tb"><button class="li" data-id="'+esc(e.id)+'"><span class="dot" style="background:'+CATS[e.cat][1]+'"></span><span>'+esc(e.title)+'<br><small style="white-space:normal">'+esc(e.label)+(e.own?' · tuyo':'')+(getRz(e)?' · con resumen':'')+'</small></span><small>'+esc(fmtCos(e.t,'ms'))+'</small></button><button class="btn sm ghost rm" data-r="'+esc(e.id)+'" aria-label="Quitar del tablón">×</button></div>').join('')+
     '<label for="tq">Añadir hitos de la línea</label><input id="tq" type="search" placeholder="Busca: Granada, Covadonga, Cid…" autocomplete="off"><div id="tr"></div>'+
@@ -1463,7 +1519,7 @@ function openTab(id,keepScroll){const b=bOf(id);if(!b)return openTabs();const ev
   const $=i=>md.querySelector('#'+i);
   md.querySelectorAll('.li[data-id]').forEach(x=>x.onclick=()=>{const e=EV.find(y=>y.id===x.dataset.id);if(e){if(curB!==b.id){curB=b.id;applyBoard()}goTo(e)}});
   md.querySelectorAll('.rm').forEach(x=>x.onclick=()=>{const rid=x.dataset.r;const e=EV.find(y=>y.id===rid);if(e&&e.own)b.own=b.own.filter(o=>o.id!==e.ownId);else b.items=b.items.filter(i=>i!==rid);saveTB();if(curB===b.id)applyBoard();openTab(id,true)});
-  $('tView').onclick=()=>viewBoard(b.id);$('tBack').onclick=openTabs;
+  $('tView').onclick=()=>viewBoard(b.id);$('tMap').onclick=()=>pickForMap(b);$('tBack').onclick=openTabs;
   $('tShare').onclick=()=>{const code=encB(b);const link=onWeb?location.href.split('#')[0]+'#t='+code:'';$('tBox').innerHTML='<p class="soft">'+(link?'Manda este enlace: quien lo abra podrá guardarse una copia del tablón.':'Copia este código y mándalo. Quien lo pegue en «Mis tablones» tendrá una copia.')+'</p><textarea id="tCode" readonly rows="3">'+esc(link||code)+'</textarea><div class="row" style="margin-top:6px"><button class="btn sm" id="tCopy">Copiar</button></div>';
     $('tCopy').onclick=async()=>{const ta=$('tCode');ta.select();let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(_){try{ok=document.execCommand('copy')}catch(_){}}$('tCopy').textContent=ok?'¡Copiado!':'Selecciónalo y cópialo'}};
   $('tRen').onclick=()=>{$('tBox').innerHTML='<div class="nb"><input id="tNew" maxlength="60" value="'+esc(b.name)+'" aria-label="Nuevo nombre"><button class="btn sm" id="tOk">Guardar</button></div>';const ok=()=>{const v=$('tNew').value.trim();if(v){b.name=v.slice(0,60);saveTB();if(curB===b.id)applyBoard();openTab(id)}};$('tOk').onclick=ok;$('tNew').onkeydown=k=>{if(k.key==='Enter')ok()};$('tNew').focus()};
