@@ -47,7 +47,7 @@ nav .last select{height:44px;border-radius:22px;border:2px solid var(--line);bac
 nav .last .btn{height:44px;padding:0 16px}
 nav .sep{width:1px;height:32px;background:var(--line);flex:none;margin:0 4px}
 #ov{position:fixed;inset:0;background:#050B16cc;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-#md{background:var(--panel);border-radius:24px;max-width:620px;width:100%;max-height:92%;overflow:auto;padding:28px;position:relative;border:2px solid var(--line)}
+#md{background:var(--panel);border-radius:24px;max-width:min(1240px,96vw);width:100%;max-height:92%;overflow:auto;padding:28px;position:relative;border:2px solid var(--line)}
 #md h2{font:600 32px/1.1 'Fredoka',sans-serif;margin:8px 0 14px;padding-right:56px}
 #md .big{font:600 26px/1.15 'Fredoka',sans-serif;color:var(--amb);font-variant-numeric:tabular-nums}
 #md p{margin:10px 0;font-size:17px}
@@ -85,11 +85,17 @@ nav .sep{width:1px;height:32px;background:var(--line);flex:none;margin:0 4px}
 #md .more li.mk{list-style:none;margin-left:0;padding:6px 10px;border-left:4px solid var(--amb);background:#F2A93B14;border-radius:0 8px 8px 0}
 #md .more p.own{padding:6px 10px;border-left:4px solid #C9A7FF;background:#C9A7FF14;border-radius:0 8px 8px 0}
 #md .more .tip{margin-top:8px}
-#md.wide{max-width:min(1200px,96vw)}#md .mmap{overflow:auto;background:#0B1526;border-radius:14px;margin-top:10px;max-height:70vh}#md .mmap svg{width:100%;height:auto;min-width:760px;display:block}
+#md.wide{max-width:min(1200px,96vw)}
 #md .more mark{background:#F2A93B55;box-shadow:inset 0 -3px 0 #F2A93B;color:#fff;border-radius:3px;cursor:pointer}
 #md .rzbar{position:sticky;bottom:-28px;background:var(--panel);padding:10px 0;display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);margin-top:8px}
 #md .rzbar .btn:disabled{opacity:.45}
 #md p.sm2{font-size:15px;margin-top:4px}
+#md .fecha{font:600 20px/1.2 'Fredoka',sans-serif;color:#fff;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+#md .mmv{position:relative;height:min(70vh,720px);background:#0B1526;border-radius:14px;margin-top:10px;overflow:hidden;touch-action:none}
+#md .mmv svg{width:100%;height:100%;display:block;cursor:grab}
+#md .mmz{position:absolute;right:10px;top:10px;display:flex;gap:6px}#md .mmz .btn{min-width:44px;font-size:18px}
+#md .mpop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,92%);max-height:85%;overflow:auto;background:var(--panel);border:2px solid var(--amb);border-radius:18px;padding:22px 22px 18px;box-shadow:0 12px 40px #000a}
+#md .mpop h3{font:600 20px/1.25 'Fredoka',sans-serif;margin:10px 40px 8px 0}#md .mpop .x{width:40px;height:40px;right:10px;top:10px;font-size:22px}
 #md .more{margin-top:16px;border-top:2px solid var(--line);padding-top:8px}
 #md .more h3{font:600 20px 'Fredoka',sans-serif;margin:16px 0 6px;color:var(--amb)}
 #md .more li{margin:6px 0 6px 20px;font-size:17px}
@@ -109,7 +115,7 @@ nav .sep{width:1px;height:32px;background:var(--line);flex:none;margin:0 4px}
 <div class="sw"><input id="q" type="search" placeholder="Buscar" autocomplete="off" aria-label="Buscar un hito"><div id="res" role="listbox"></div></div>
 <button class="btn ghost" id="board" style="display:none">Propuestas</button><button class="btn ghost" id="tabs">★ <span class="lg">Mis tablones</span><span class="sh">Tablones</span></button><button class="btn ghost" id="cats">Categorías</button><button class="btn" id="add">+ Añadir<span class="lg"> acontecimiento</span></button>
 </header>
-<div id="read" aria-live="polite"><span id="rt">1 ene – 31 dic</span><span id="rr"></span><span id="re"></span></div>
+<div id="read" aria-live="polite"><span id="rt">1 Ene → 31 Dic</span><span id="rr"></span><span id="re"></span></div>
 <div id="bbar"></div>
 <div id="wrap"><canvas id="cv" aria-label="Línea del tiempo de la Tierra: toca para acercarte, arrastra para moverte"></canvas><div id="hint">Toca la línea para acercarte · arrastra para moverte</div></div>
 <nav>
@@ -118,7 +124,7 @@ nav .sep{width:1px;height:32px;background:var(--line);flex:none;margin:0 4px}
 <span class="sep"></span>
 <button class="btn ghost" data-go="year">Todo el año</button>
 <button class="btn ghost" data-go="dec">Diciembre</button>
-<button class="btn ghost" data-go="d31">31 dic</button>
+<button class="btn ghost" data-go="d31">31 Dic</button>
 <button class="btn ghost" data-go="h">Última hora</button>
 <button class="btn ghost" data-go="m">Último minuto</button>
 <button class="btn ghost" data-go="s">Último segundo</button>
@@ -1005,11 +1011,105 @@ Terremoto y tsunami de Japón|El 11 de marzo de 2011 un terremoto de magnitud 9 
 Primer papa americano|El 13 de marzo de 2013 el argentino Jorge Mario Bergoglio fue elegido papa y tomó el nombre de Francisco. ¶ Fue el primer papa de América y el primer jesuita. Murió en abril de 2025; le sucedió León XIV, nacido en EE. UU.@@Eligió el nombre por san Francisco de Asís. ¶ Era aficionado del club San Lorenzo de Almagro. ¶ En su elección salió humo blanco de la chimenea de la Capilla Sixtina.
 Incendio de Notre-Dame|El 15 de abril de 2019 un incendio destruyó el tejado de madera de Notre-Dame de París y derribó su aguja. ¶ Las torres y las vidrieras principales se salvaron. Tras una gran restauración, reabrió en diciembre de 2024.@@El tejado se llamaba «el bosque», por sus vigas de roble del siglo XIII. ¶ El gallo de la aguja apareció entre los escombros. ¶ Las abejas de las colmenas del tejado sobrevivieron.
 </script>
+<script type="application/json" id="mapas">
+{
+"Llegada musulmana a la Península": {
+ "antes": [], "despues": ["Batalla de Guadalete"],
+ "ramas": [
+  {"t":"Cuándo y dónde","items":[
+   {"s":"Primavera del año 711 (siglo VIII).","m":"Según las fuentes árabes, Tariq desembarcó hacia finales de abril o comienzos de mayo del 711. Las fechas exactas no son seguras, porque las crónicas más detalladas se escribieron más de cien años después."},
+   {"s":"Cruzan el estrecho de Gibraltar desde el norte de África.","m":"El estrecho mide unos 14 km en su parte más estrecha. Los barcos salieron de la zona de Ceuta y Tánger y desembarcaron junto al peñón que hoy se llama Gibraltar, nombre que viene de «Yabal Tariq», «el monte de Tariq»."}
+  ]},
+  {"t":"Quiénes","items":[
+   {"s":"Tariq ibn Ziyad, jefe bereber al servicio del gobernador Musa.","m":"Tariq era un bereber, un pueblo del norte de África, liberto (antiguo esclavo liberado) de Musa ibn Nusayr. Musa gobernaba el norte de África en nombre del califa omeya de Damasco."},
+   {"s":"Un ejército formado sobre todo por bereberes, con jefes árabes.","m":"Las crónicas árabes hablan de unos 7.000 hombres, a los que luego se sumaron unos 5.000 más. Algunos historiadores creen que eran bastantes menos. Lo seguro es que la mayoría eran bereberes recién convertidos al islam."},
+   {"s":"Del otro lado, el reino visigodo de Hispania, con capital en Toledo.","m":"Los visigodos gobernaban la Península desde hacía unos dos siglos. Su rey era elegido por los nobles, lo que causaba muchas luchas por el trono."}
+  ]},
+  {"t":"Por qué ocurrió","items":[
+   {"s":"El islam se había extendido muy rápido desde Arabia por el norte de África.","m":"Tras la muerte de Mahoma (632), los árabes conquistaron en pocas décadas Siria, Egipto, Persia y todo el norte de África. A principios del siglo VIII ya habían llegado a Tánger, frente a la Península."},
+   {"s":"El reino visigodo estaba dividido tras la muerte del rey Witiza (hacia 710).","m":"Rodrigo fue elegido rey, pero otros nobles, relacionados con Witiza, no lo aceptaron. Había, por tanto, dos bandos enfrentados justo cuando llegaron los musulmanes."},
+   {"s":"Según la leyenda, el conde don Julián de Ceuta les ayudó con barcos.","m":"Una leyenda posterior dice que Julián quería vengarse de Rodrigo por haber deshonrado a su hija. Los historiadores creen que esta historia es, sobre todo, una leyenda, aunque es posible que alguien de Ceuta colaborase con los barcos."}
+  ]},
+  {"t":"Qué pasó, paso a paso","items":[
+   {"s":"1. Hacia 710: una pequeña expedición explora la costa.","m":"Según algunas crónicas, un jefe llamado Tarif desembarcó con unos 400 hombres y saqueó la zona. De él vendría el nombre de Tarifa, aunque algunos historiadores dudan de que existiera."},
+   {"s":"2. 711: Tariq cruza el estrecho y se instala junto a Gibraltar.","m":"Desde allí avanzó por la zona de Algeciras. El rey Rodrigo estaba en el norte, luchando contra los vascones, y tuvo que bajar con su ejército."},
+   {"s":"3. Julio de 711: Tariq derrota al rey Rodrigo en la batalla de Guadalete.","m":"Es la batalla decisiva. El rey visigodo muere o desaparece y el reino se queda sin cabeza. Abre su propio mapa: «Batalla de Guadalete»."},
+   {"s":"4. 711-712: Tariq toma Córdoba y Toledo, la capital, casi sin resistencia.","m":"Muchas ciudades se rindieron sin luchar. En algunas, las comunidades judías, que habían sido perseguidas por los reyes visigodos, ayudaron a los recién llegados."},
+   {"s":"5. 712: llega Musa con unos 18.000 hombres, en su mayoría árabes.","m":"Musa tomó Sevilla y, tras un largo asedio, Mérida. Después se reunió con Tariq. Juntos siguieron conquistando hacia el norte."},
+   {"s":"6. 713: pacto con Teodomiro, noble visigodo de la zona de Murcia.","m":"Teodomiro conservó sus tierras a cambio de pagar impuestos y ser leal. Muchas ciudades firmaron acuerdos parecidos: los cristianos podían mantener su religión si pagaban un tributo."},
+   {"s":"7. 714: Musa y Tariq son llamados a Damasco por el califa.","m":"Nunca volvieron. En unos pocos años, casi toda la Península estaba bajo dominio musulmán, salvo las montañas del norte."}
+  ]},
+  {"t":"Lo importante","items":[
+   {"s":"Fin del reino visigodo de Toledo.","m":"En muy pocos años desapareció el reino que había gobernado Hispania desde el siglo VI."},
+   {"s":"Nace al-Ándalus, que durará casi 800 años, hasta 1492.","m":"Al principio fue una provincia del califato de Damasco, gobernada por valíes. Su capital pasó de Sevilla a Córdoba pocos años después. En 756 se convirtió en un emirato independiente."},
+   {"s":"Llegan una nueva religión, una nueva lengua y nuevos saberes.","m":"El árabe, el islam, nuevos cultivos (arroz, naranjo amargo, caña de azúcar, algodón), técnicas de regadío como las acequias y avances en matemáticas, medicina y astronomía."},
+   {"s":"En el norte surge la resistencia cristiana: empieza la Reconquista.","m":"En las montañas de Asturias, unos años después, Pelayo vencerá en Covadonga. Ver el mapa «Batalla de Covadonga»."}
+  ]}
+ ]
+},
+"Batalla de Guadalete": {
+ "antes": ["Llegada musulmana a la Península"], "despues": ["Batalla de Covadonga"],
+ "ramas": [
+  {"t":"Cuándo y dónde","items":[
+   {"s":"Julio del año 711, probablemente entre el 19 y el 26.","m":"Las crónicas árabes, escritas mucho después, dan fechas a finales de julio del 711. La crónica cristiana más antigua, escrita hacia el 754, no da el día exacto. Por eso los libros suelen poner «julio de 711»."},
+   {"s":"En el sur de la Península, en la actual provincia de Cádiz.","m":"No se sabe el lugar exacto. La tradición la sitúa junto al río Guadalete, cerca de Jerez, pero otros historiadores proponen la laguna de la Janda o el río Barbate. Lo seguro es que fue en el sur, cerca de donde habían desembarcado los musulmanes."}
+  ]},
+  {"t":"Quiénes lucharon","items":[
+   {"s":"Visigodos: el rey Rodrigo, último rey del reino de Toledo.","m":"Rodrigo había sido elegido rey hacía poco, tras la muerte de Witiza. Cuando llegaron los musulmanes, estaba en el norte luchando contra los vascones y tuvo que bajar a toda prisa con su ejército."},
+   {"s":"Musulmanes: Tariq ibn Ziyad, con un ejército sobre todo bereber.","m":"Tariq actuaba en nombre de Musa ibn Nusayr, gobernador del norte de África, que a su vez obedecía al califa omeya de Damasco."},
+   {"s":"No se sabe cuántos eran. Probablemente había más visigodos que musulmanes.","m":"Las crónicas árabes hablan de 100.000 visigodos y 12.000 musulmanes, pero son cifras muy exageradas. Los historiadores actuales calculan unos pocos miles o, como mucho, unas decenas de miles por bando. Lo que sí coinciden las fuentes es que los musulmanes eran menos."}
+  ]},
+  {"t":"Qué pasó, paso a paso","items":[
+   {"s":"1. Tariq desembarca junto a Gibraltar y avanza por la costa.","m":"En la primavera de 711 Tariq cruzó el estrecho y se hizo fuerte en la zona de Gibraltar y Algeciras. Pidió refuerzos a Musa al saber que el rey visigodo venía hacia él."},
+   {"s":"2. Rodrigo deja la guerra en el norte y reúne un ejército para bajar al sur.","m":"La noticia de la invasión le llegó mientras combatía a los vascones, cerca de Pamplona. Tuvo que cruzar toda la Península, lo que le llevó semanas."},
+   {"s":"3. Los dos ejércitos se enfrentan durante varios días.","m":"Las fuentes árabes cuentan que la lucha duró varios días, quizá una semana, con combates muy duros."},
+   {"s":"4. Parte de los nobles visigodos abandona a Rodrigo en plena batalla.","m":"La crónica de 754 habla de rivales del rey que actuaron con engaño. Crónicas posteriores culpan a los hijos y partidarios de Witiza, que no querían a Rodrigo como rey. Los detalles no son seguros, pero la división interna fue clave en la derrota."},
+   {"s":"5. El ejército visigodo es derrotado y el rey Rodrigo muere o desaparece.","m":"Las fuentes dicen que Rodrigo murió en la batalla, aunque nunca se encontró su cuerpo con seguridad y surgieron leyendas sobre su huida. Murieron también muchos nobles visigodos."},
+   {"s":"6. Tariq aprovecha la victoria y avanza hacia Córdoba y Toledo.","m":"Sin rey y sin buena parte de sus nobles, el reino no pudo organizar la defensa. Tariq envió tropas a Córdoba y él mismo marchó hacia Toledo, la capital, que cayó con poca resistencia."}
+  ]},
+  {"t":"Lo importante","items":[
+   {"s":"Es la batalla que hizo caer el reino visigodo.","m":"Con la muerte de Rodrigo y de muchos nobles, el reino de Toledo se derrumbó en muy poco tiempo. En unos siete años casi toda la Península quedó bajo dominio musulmán."},
+   {"s":"La causa principal: un reino dividido frente a un enemigo decidido.","m":"Los visigodos estaban enfrentados por el trono. Esa división debilitó la defensa y facilitó la conquista."},
+   {"s":"Marca el comienzo de al-Ándalus.","m":"Desde entonces y durante casi ocho siglos, hasta 1492, hubo en la Península un territorio musulmán, que al principio ocupaba casi todo y luego fue menguando."},
+   {"s":"Sabemos poco con seguridad: las fuentes son escasas y tardías.","m":"La crónica cristiana más cercana es de hacia el 754 y es breve. Las árabes más detalladas son del siglo IX en adelante y mezclan historia y leyenda. Por eso hay datos, como el lugar exacto o el número de soldados, que siguen sin conocerse."}
+  ]}
+ ]
+},
+"Batalla de Covadonga": {
+ "antes": ["Batalla de Guadalete"], "despues": [],
+ "ramas": [
+  {"t":"Cuándo y dónde","items":[
+   {"s":"Verano del año 722, según la mayoría de historiadores.","m":"Algunas crónicas cristianas antiguas dan el año 718, que es probablemente cuando Pelayo fue elegido jefe. Hoy la mayoría de los historiadores sitúan la batalla en el 722."},
+   {"s":"Covadonga, en los Picos de Europa (Asturias), junto a una cueva en la montaña.","m":"Es un valle estrecho y empinado, cerca de Cangas de Onís. En la cueva, llamada hoy la Santa Cueva, está la capilla de la Virgen de Covadonga y la tumba atribuida a Pelayo."}
+  ]},
+  {"t":"Quiénes lucharon","items":[
+   {"s":"Cristianos: Pelayo, noble de origen visigodo, con gentes de las montañas de Asturias.","m":"Pelayo era hijo de un noble de la corte visigoda. Tras la conquista musulmana se refugió en Asturias, donde los astures lo eligieron como jefe. Se negó a pagar los impuestos que exigían los musulmanes."},
+   {"s":"Musulmanes: un ejército enviado contra Pelayo, mandado por Alqama.","m":"Lo envió el gobernador de al-Ándalus para acabar con la rebelión. En Gijón gobernaba entonces Munuza, el representante musulmán en Asturias."},
+   {"s":"Según la tradición, les acompañaba el obispo Oppas, que intentó que Pelayo se rindiera.","m":"Lo cuenta la Crónica de Alfonso III, escrita más de 150 años después. Pelayo se negó a rendirse. Los historiadores no saben si este diálogo ocurrió de verdad."}
+  ]},
+  {"t":"Qué pasó, paso a paso","items":[
+   {"s":"1. Hacia 718, los astures eligen a Pelayo como jefe en Cangas de Onís.","m":"Era un territorio montañoso y difícil de controlar, que los musulmanes apenas habían ocupado."},
+   {"s":"2. Pelayo se niega a pagar tributo y se rebela contra el gobernador Munuza.","m":"Las crónicas cuentan que atacó pequeñas guarniciones musulmanas de la zona."},
+   {"s":"3. Llega un ejército musulmán para acabar con la rebelión.","m":"Al mando de Alqama, avanzó hasta el valle de Covadonga, donde se habían refugiado Pelayo y los suyos."},
+   {"s":"4. Pelayo se hace fuerte en la cueva y el valle estrecho.","m":"En un valle tan cerrado, un ejército grande no podía desplegarse. Era el lugar perfecto para que unos pocos se defendieran de muchos."},
+   {"s":"5. Desde las laderas les lanzan piedras y flechas; luego Pelayo sale de la cueva y ataca.","m":"Alqama murió en el combate y su ejército huyó."},
+   {"s":"6. En la retirada, muchos soldados musulmanes mueren en las montañas.","m":"La Crónica de Alfonso III cuenta que un desprendimiento de tierra cerca de Cosgaya sepultó a muchos de ellos. Poco después, Munuza intentó huir de Gijón y murió a manos de los astures."}
+  ]},
+  {"t":"Lo importante","items":[
+   {"s":"Es la primera victoria cristiana tras la conquista musulmana.","m":"Fue probablemente un combate pequeño. Las crónicas árabes casi no le dan importancia, pero las cristianas la convirtieron en un gran símbolo."},
+   {"s":"Da origen al reino de Asturias, con capital en Cangas de Onís.","m":"Pelayo gobernó hasta su muerte en 737. Sus sucesores, sobre todo Alfonso I, ampliaron el reino. De él nacerán más tarde los reinos de León y Castilla."},
+   {"s":"Se considera el inicio de la Reconquista, que termina en 1492.","m":"Durante casi ocho siglos, los reinos cristianos del norte fueron avanzando hacia el sur hasta la toma de Granada en 1492."},
+   {"s":"Mezcla historia y leyenda: las crónicas se escribieron mucho después.","m":"La Crónica de Alfonso III, de finales del siglo IX, cuenta milagros, como flechas que se volvían contra quienes las disparaban. Los historiadores separan esos relatos de lo que probablemente ocurrió."}
+  ]}
+ ]
+}
+}
+</script>
 <script>
 {
 const AGE=4.54e9, YS=31536000, DAY=86400, MIN_SPAN=0.006;
 const MD=[31,28,31,30,31,30,31,31,30,31,30,31], CUM=[0];for(let i=0;i<12;i++)CUM.push(CUM[i]+MD[i]);
-const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const MS=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const ML=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const CATS={tierra:['Tierra y clima','#E07A5F'],espacio:['Espacio','#A7B8FF'],vida:['Vida y evolución','#3FB6A8'],humanos:['Evolución humana','#F2A93B'],hitos:['Hitos históricos','#8FB3FF'],guerras:['Guerras y revoluciones','#D9534F'],personajes:['Personajes históricos','#E8B4F8'],catastrofes:['Catástrofes y extinciones','#FF7A45'],ciencia:['Ciencia','#7FD8E8'],medicina:['Medicina y salud','#9BE89B'],descubrimientos:['Descubrimientos y exploración','#5FD3B5'],inventos:['Inventos','#F7D774'],tecnologia:['Informática e Internet','#62B6FF'],ia:['Inteligencia artificial','#C3F25C'],arte:['Arte y arquitectura','#FFB3A7'],musica:['Música, cine y libros','#FF92B4'],religion:['Religión y pensamiento','#D7C49E'],deportes:['Deportes y juegos','#7EE081'],economia:['Dinero y empresas','#E6D26E'],curiosidades:['Curiosidades','#FFD1E8'],espana:['Historia de España','#FF5E5B'],aporte:['Aportado por la gente','#FFFFFF'],mio:['Mis apuntes','#C9A7FF']};
 const FCATS=Object.keys(CATS).filter(k=>k!=='mio');
@@ -1052,9 +1152,9 @@ function fmtCos(t,prec){const c=cal(t);const dt=c.d+' '+MS[c.m];
   if(prec==='d')return dt; const hm=p2(c.h)+':'+p2(c.mi); if(prec==='m')return dt+', '+hm;
   const hms=hm+':'+p2(c.s); if(prec==='s')return dt+', '+hms; return dt+', '+hms+'.'+p3(c.ms)}
 function fmtLeft(t){let r=YS-t;const L=' de llegar al presente';if(r<=0.0005)return 'justo en el presente';
-  if(r<1)return 'a '+nf(r,3)+' segundos'+L;
-  if(r<60)return 'a '+nf(r,1)+' segundos'+L;
-  if(r<3600)return 'a '+Math.round(r/60)+' minutos'+L;
+  if(r<1)return 'a '+nf(r,3)+' seg'+L;
+  if(r<60)return 'a '+nf(r,1)+' seg'+L;
+  if(r<3600)return 'a '+Math.round(r/60)+' min'+L;
   if(r<2*DAY)return 'a '+nf(r/3600,1)+' horas'+L;
   return 'a '+Math.round(r/DAY)+' días'+L}
 
@@ -1137,7 +1237,7 @@ function draw(ts){
   if(view.span>50*DAY){
     for(let m=0;m<12;m++){const x=X(CUM[m]*DAY),x2=X(CUM[m+1]*DAY);ctx.fillStyle='#6B84A8';ctx.fillRect(x,LY-2,2,14);
       if(pxs*DAY>=5)for(let d=1;d<MD[m];d++){const xd=X((CUM[m]+d)*DAY);if(xd>-2&&xd<W+2){ctx.fillStyle='#3A5276';ctx.fillRect(xd,LY+2,1,5)}}
-      const w=x2-x;ctx.font=(m===11?'800 ':'700 ')+'15px "Nunito Sans",sans-serif';const lab=w>90?ML[m][0].toUpperCase()+ML[m].slice(1):MS[m][0].toUpperCase()+MS[m].slice(1);const tw=ctx.measureText(lab).width;
+      const w=x2-x;ctx.font=(m===11?'800 ':'700 ')+'15px "Nunito Sans",sans-serif';const lab=MS[m];const tw=ctx.measureText(lab).width;
       if(w>tw+6&&x2>0&&x<W){ctx.fillStyle=m===11?'#F2A93B':'#DCE4EF';ctx.fillText(lab,(x+x2)/2-tw/2,LY+28)}}
     ctx.fillStyle='#6B84A8';ctx.fillRect(X(YS),LY-2,2,14);
     ctx.font='600 12px "Nunito Sans",sans-serif';ctx.fillStyle='#8FA2BD';for(let m=0;m<12;m+=(W<700?3:1)){const x=X(CUM[m]*DAY);const s=fmtRealShort(yaOf(CUM[m]*DAY));if(x>=0&&x<W-60)ctx.fillText(s,x+3,LY+48)}
@@ -1194,10 +1294,10 @@ function drawChip(x,y,txt,arr){ctx.font='800 13px "Nunito Sans",sans-serif';cons
 const rt=document.getElementById('rt'),rr=document.getElementById('rr'),re=document.getElementById('re');
 function prec(){const s=view.span;return s>=3*DAY?'d':s>=600?'m':s>=5?'s':'ms'}
 function readout(){const tc=Math.max(0,Math.min(YS,view.start+view.span/2));
-  if(view.span>YS*0.9){rt.textContent='1 ene → 31 dic';rr.textContent='Toda la historia de la Tierra';re.textContent='1 día ≈ 12,4 millones de años · 1 segundo ≈ 144 años · 1 milisegundo ≈ 52 días';return}
+  if(view.span>YS*0.9){rt.textContent='1 Ene → 31 Dic';rr.textContent='Toda la historia de la Tierra';re.textContent='1 día ≈ 12,4 millones de años · 1 segundo ≈ 144 años · 1 milisegundo ≈ 52 días';return}
   rt.textContent=fmtCos(tc,prec());const ya=yaOf(tc);rr.textContent=fmtReal(ya);
   re.textContent=findBand(EONS,ya)[2]+' · '+findBand(PERS,ya)[2]+' · en pantalla: '+spanTxt(view.span)}
-function spanTxt(s){const ya=s/YS*AGE;return s>=DAY*2?Math.round(s/DAY)+' días ≈ '+fmtSpan(ya):s>=7200?nf(s/3600,0)+' horas ≈ '+fmtSpan(ya):s>=120?nf(s/60,0)+' minutos ≈ '+fmtSpan(ya):s>=1?nf(s,1)+' segundos ≈ '+fmtSpan(ya):nf(s*1000,0)+' milisegundos ≈ '+fmtSpan(ya)}
+function spanTxt(s){const ya=s/YS*AGE;return s>=DAY*2?Math.round(s/DAY)+' días ≈ '+fmtSpan(ya):s>=7200?nf(s/3600,0)+' horas ≈ '+fmtSpan(ya):s>=120?nf(s/60,0)+' min ≈ '+fmtSpan(ya):s>=1?nf(s,1)+' seg ≈ '+fmtSpan(ya):nf(s*1000,0)+' milisegundos ≈ '+fmtSpan(ya)}
 function fmtSpan(ya){return ya>=1e6?nf(sig(ya/1e6,2),1)+' millones de años':ya>=2?nf(sig(ya,2))+' años':nf(ya*365.25,0)+' días'}
 
 /* pointer */
@@ -1251,7 +1351,7 @@ function bindLis(){md.querySelectorAll('.li').forEach(b=>b.onclick=()=>{const e=
 async function openEvent(e){
   const [a,b]=neighbors(e.t,1);
   let by='';if(e.approved&&e.by){by='<p><b>Añadido por:</b> '+esc(e.by)+'</p>'}
-  openModal(chips(e)+'<h2>'+esc(e.title)+'</h2><div class="big">Fecha real: '+esc(e.label)+(e.ya<10000&&e.ya>=1?' (hace '+nf(Math.round(e.ya))+' años)':'')+'</div>'+
+  openModal(chips(e)+'<h2>'+esc(e.title)+'</h2><div class="fecha">Fecha: '+esc(e.label)+(e.ya<10000&&e.ya>=1?' (hace '+nf(Math.round(e.ya))+' años)':'')+'</div>'+
     '<p class="soft sm2">Fecha del año de la Tierra: '+esc(fmtCos(e.t,'ms'))+' ('+esc(fmtLeft(e.t))+')</p>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+by+
     '<p class="soft">Eón '+esc(findBand(EONS,e.ya)[2])+' · '+esc(findBand(PERS,e.ya)[2])+'</p>'+
     '<div class="row"><button class="btn sm" id="mgo">Ver en la línea</button>'+(e.own?'<button class="btn sm ghost" id="mtab">Abrir mi tablón</button>':(SABER[e.title]||window.claude?'<button class="btn sm ghost" id="mmore">'+(getRz(e)?'Saber más y mi resumen':'Saber más y curiosidades')+'</button>':'')+'<button class="btn sm ghost" id="msave">'+(inBoards(e).length?'★ Guardado':'☆ Guardar')+'</button><button class="btn sm ghost" id="mmap">Mapa mental</button>')+(e.approved&&isOwner?'<button class="btn sm ghost" id="mdel">Borrar</button>':'')+'</div><div id="savebox" style="display:none"></div><div id="more"></div>'+
@@ -1400,48 +1500,84 @@ function resumen(e,text){const box=md.querySelector('#more');if(!box)return;cons
   const cur=()=>{const X=box.querySelector('#rzX');const R=X?mergeR([...new Set([...X.querySelectorAll('mark')].map(m=>+m.dataset.a))].map(a=>{const base=(draft||getRz(e)||{r:[]}).r.find(x=>x[0]===a);return base}).filter(Boolean)):[];return {r:R,txt:(box.querySelector('#rzT')?.value||'').trim()}};
   paint()}
 
-/* mapas mentales: one event, or several chosen from a board */
+/* mapas mentales: top-down tree per hito, chained left/right with what came before and after */
+let MAPAS={};try{MAPAS=JSON.parse(document.getElementById('mapas')?.textContent||'{}')}catch(_){}
+const byTitle=t=>EV.find(e=>e.title===t);
 function saberParts(e){const t=SABER[e.title]||'';const [body,cur]=t.split('\nCuriosidades\n');return {body:(body||'').split('\n').filter(Boolean),cur:(cur||'').split('\n').map(x=>x.replace(/^•\s*/,'')).filter(Boolean)}}
 const firstSent=t=>{const m=String(t).match(/^.+?[.!?](?=\s|$)/);return m?m[0]:t};
-const clip=(t,n)=>{t=String(t).replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t};
-function mapOne(e){const S=saberParts(e),F=rzFragments(e,SABER[e.title]||'');const [a,b]=neighbors(e.t,1);const B=[];
-  B.push({t:'Cuándo',l:[e.label+(e.ya<10000&&e.ya>=1?' (hace '+nf(Math.round(e.ya))+' años)':''),'Año de la Tierra: '+fmtCos(e.t,'s')]});
-  if(e.desc)B.push({t:'Qué pasó',l:[e.desc]});
-  if(F.f.length||F.txt)B.push({t:'Mi resumen',l:[...F.f.slice(0,5),...(F.txt?[F.txt]:[])]});
-  else if(S.body.length)B.push({t:'Lo importante',l:S.body.slice(0,3).map(firstSent)});
-  if(S.cur.length)B.push({t:'Curiosidades',l:S.cur.slice(0,3)});
-  const nb=[...a.map(x=>'Antes: '+x.title),...b.map(x=>'Después: '+x.title)];if(nb.length)B.push({t:'Antes y después',l:nb});
-  return {c:e.title,B}}
-function mapMany(list,name){list=list.slice().sort((x,y)=>x.t-y.t||y.ya-x.ya);return {c:name,B:list.map((e,i)=>{const F=rzFragments(e,SABER[e.title]||'');const S=saberParts(e);
-  return {t:(i+1)+'. '+e.title,l:[e.label,...(F.f.length?F.f.slice(0,2):[e.desc||firstSent(S.body[0]||'')]).filter(Boolean)]}})}}
-function mindMap(list,name){const D=list.length===1?mapOne(list[0]):mapMany(list,name||'Mi mapa');
-  const cv2=document.createElement('canvas').getContext('2d');const FONT='"Nunito Sans",Arial,sans-serif';
-  const wrap=(t,w,f)=>{cv2.font=f;const words=clip(t,170).split(' ');const L=[];let line='';for(const wd of words){const tt=line?line+' '+wd:wd;if(cv2.measureText(tt).width>w&&line){L.push(line);line=wd}else line=tt}if(line)L.push(line);return L};
+function mapData(e){const M=MAPAS[e.title];
+  if(M)return {full:true,ramas:M.ramas,antes:(M.antes||[]).map(byTitle).filter(Boolean),despues:(M.despues||[]).map(byTitle).filter(Boolean)};
+  const S=saberParts(e);const R=[{t:'Cuándo',items:[{s:e.label+(e.ya<10000&&e.ya>=1?' (hace '+nf(Math.round(e.ya))+' años)':'')}]}];
+  if(e.desc)R.push({t:'Qué pasó',items:[{s:e.desc}]});
+  if(S.body.length)R.push({t:'Lo importante',items:S.body.map(p=>({s:firstSent(p),m:p}))});
+  if(S.cur.length)R.push({t:'Curiosidades',items:S.cur.map(c=>({s:c.length>110?firstSent(c):c,m:c}))});
+  const [a,b]=neighbors(e.t,1);return {full:false,ramas:R,antes:a,despues:b}}
+function mindMap(list,name){
+  const root=list.length===1?list[0]:null;let seq=list.slice(),open=new Set([list[0].id]);
+  const addLinks=e=>{const d=mapData(e);for(const x of [...d.antes,...d.despues])if(!seq.includes(x))seq.push(x)};
+  if(root)addLinks(root);
+  const sortSeq=()=>seq.sort((x,y)=>x.t-y.t||y.ya-x.ya);sortSeq();
+  const cv2=document.createElement('canvas').getContext('2d');const FF='"Nunito Sans",Arial,sans-serif';
+  const wrap=(t,w,f)=>{cv2.font=f;const words=String(t).replace(/\s+/g,' ').trim().split(' ');const L=[];let line='';for(const wd of words){const tt=line?line+' '+wd:wd;if(cv2.measureText(tt).width>w&&line){L.push(line);line=wd}else line=tt}if(line)L.push(line);return L};
   const PAL=['#F2A93B','#3FB6A8','#E07A5F','#8FB3FF','#C9A7FF','#9BE89B','#FF92B4','#7FD8E8'];
-  const CW=220,BW=190,LW=250,LH=18,PAD=10,GAP=10,BG=26;
-  const cL=wrap(D.c,CW-24,'700 18px '+FONT),cH=cL.length*22+24;
-  const bs=D.B.map((b,i)=>{const bl=wrap(b.t,BW-2*PAD,'800 15px '+FONT);const bh=bl.length*LH+2*PAD;const leaves=b.l.map(x=>{const ll=wrap(x,LW-2*PAD,'600 13px '+FONT);return {ll,h:ll.length*16+2*PAD-2}});
-    const lh=leaves.reduce((s,x)=>s+x.h,0)+GAP*Math.max(0,leaves.length-1);return {b,bl,bh,leaves,blk:Math.max(bh,lh),col:PAL[i%PAL.length],side:i<Math.ceil(D.B.length/2)?1:-1}});
-  const sides={1:bs.filter(x=>x.side===1),'-1':bs.filter(x=>x.side===-1).reverse()};const sh=k=>sides[k].reduce((s,x)=>s+x.blk,0)+BG*Math.max(0,sides[k].length-1);
-  const H=Math.max(cH,sh(1),sh(-1))+60;const bx=CW/2+70,lx=bx+BW+50,Wd=2*(lx+LW)+40;const cx=Wd/2,cy=H/2;
-  let svg='';const T=(x,y,lines,f,fill,anchor,lh)=>lines.map((l,i)=>'<text x="'+x+'" y="'+(y+i*lh)+'" font-family=\'Nunito Sans, Arial, sans-serif\' font-size="'+f[0]+'" font-weight="'+f[1]+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(l)+'</text>').join('');
-  for(const k of [1,-1]){let y=cy-sh(k)/2;for(const x of sides[k]){const byc=y+x.blk/2;const bX=cx+k*bx,bL=k===1?bX:bX-BW;
-      svg+='<path d="M'+cx+' '+cy+' C'+(cx+k*(bx*0.55))+' '+cy+' '+(cx+k*(bx*0.45))+' '+byc+' '+bX+' '+byc+'" stroke="'+x.col+'" stroke-width="4" fill="none"/>';
-      let ly=byc-(x.leaves.reduce((s,q)=>s+q.h,0)+GAP*Math.max(0,x.leaves.length-1))/2;
-      for(const q of x.leaves){const lyc=ly+q.h/2,lX=cx+k*lx,lL=k===1?lX:lX-LW;const bEnd=cx+k*(bx+BW);
-        svg+='<path d="M'+bEnd+' '+byc+' C'+(bEnd+k*25)+' '+byc+' '+(lX-k*25)+' '+lyc+' '+lX+' '+lyc+'" stroke="'+x.col+'" stroke-width="2" fill="none" opacity=".8"/>';
-        svg+='<rect x="'+lL+'" y="'+ly+'" width="'+LW+'" height="'+q.h+'" rx="10" fill="#13223A" stroke="'+x.col+'" stroke-opacity=".55"/>'+T(lL+PAD,ly+PAD+11,q.ll,[13,600],'#E9EEF5','start',16);ly+=q.h+GAP}
-      svg+='<rect x="'+bL+'" y="'+(byc-x.bh/2)+'" width="'+BW+'" height="'+x.bh+'" rx="12" fill="'+x.col+'"/>'+T(bL+BW/2,byc-x.bh/2+PAD+13,x.bl,[15,800],'#14213D','middle',LH);
-      y+=x.blk+BG}}
-  svg+='<rect x="'+(cx-CW/2)+'" y="'+(cy-cH/2)+'" width="'+CW+'" height="'+cH+'" rx="18" fill="#F3F0E8"/>'+T(cx,cy-cH/2+12+17,cL,[18,700],'#14213D','middle',22);
-  const full='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+Wd+' '+H+'" width="'+Wd+'" height="'+H+'"><rect width="100%" height="100%" fill="#0B1526"/>'+svg+'</svg>';
-  openModal('<span class="chip">Mapa mental</span><h2>'+esc(D.c)+'</h2><p class="soft">'+(list.length===1?'Hecho con la ficha'+(getRz(list[0])?' y tu resumen':'')+'. Si subrayas otras frases en «Hacer el resumen», el mapa cambia.':'Un hito por rama, en orden de más antiguo a más reciente.')+'</p><div class="mmap">'+full+'</div><div class="row">'+(window.claude?'':'<button class="btn sm" id="mmPng">Guardar como imagen</button>')+(list.length===1?'<button class="btn sm ghost" id="mmBack">Volver a la ficha</button>':'')+'</div>');
+  const HW=260,BW=230,GX=22,GE=130,IG=12,PAD=12;
+  const T=(x,y,lines,size,weight,fill,anchor,lh)=>lines.map((l,i)=>'<text x="'+x+'" y="'+(y+i*lh)+'" font-family="Nunito Sans, Arial, sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(l)+'</text>').join('');
+  let lastSVG='',W0=0,H0=0;
+  const build=()=>{let svg='';const cols=seq.map(e=>{const isOpen=open.has(e.id);const d=mapData(e);const tl=wrap(e.title,HW-28,'800 17px '+FF);const hh=tl.length*21+42;
+      const br=isOpen?d.ramas.map((r,ri)=>{const bl=wrap(r.t,BW-2*PAD,'800 15px '+FF);const items=r.items.map((it,ii)=>{const ll=wrap(it.s,BW-2*PAD-(it.m?22:0),'600 13.5px '+FF);return {it,ll,h:ll.length*18+2*PAD-2,ri,ii}});return {r,bl,bh:bl.length*19+2*PAD,items,col:PAL[ri%PAL.length]}}):[];
+      const w=isOpen?Math.max(HW,br.length*BW+(br.length-1)*GX):HW;return {e,d,isOpen,tl,hh,br,w}});
+    let x=40;const HY=30;let maxY=0;const hdr=[];
+    cols.forEach((c,ci)=>{const cx=x+c.w/2;hdr.push({cx,x0:cx-HW/2,x1:cx+HW/2,c});
+      if(c.isOpen){let bx=cx-(c.br.length*BW+(c.br.length-1)*GX)/2;const BY=HY+c.hh+60;
+        c.br.forEach(b=>{const bcx=bx+BW/2;svg+='<path d="M'+cx+' '+(HY+c.hh)+' C'+cx+' '+(HY+c.hh+35)+' '+bcx+' '+(BY-35)+' '+bcx+' '+BY+'" stroke="'+b.col+'" stroke-width="3" fill="none"/>';
+          svg+='<rect x="'+bx+'" y="'+BY+'" width="'+BW+'" height="'+b.bh+'" rx="12" fill="'+b.col+'"/>'+T(bcx,BY+PAD+14,b.bl,15,800,'#14213D','middle',19);
+          let iy=BY+b.bh+22;const lineX=bx+14;
+          b.items.forEach(q=>{svg+='<path d="M'+lineX+' '+(iy-22)+' L'+lineX+' '+(iy+q.h/2)+' L'+(bx+26)+' '+(iy+q.h/2)+'" stroke="'+b.col+'" stroke-width="2" fill="none" opacity=".7"/>';
+            svg+='<g'+(q.it.m?' data-act="more:'+esc(c.e.id)+':'+q.ri+':'+q.ii+'" style="cursor:pointer"':'')+'><rect x="'+(bx+26)+'" y="'+iy+'" width="'+(BW-26)+'" height="'+q.h+'" rx="10" fill="#13223A" stroke="'+b.col+'" stroke-opacity=".6"/>'+T(bx+26+PAD,iy+PAD+12,q.ll,13.5,600,'#E9EEF5','start',18);
+            if(q.it.m)svg+='<circle cx="'+(bx+BW-16)+'" cy="'+(iy+16)+'" r="11" fill="'+b.col+'"/><text x="'+(bx+BW-16)+'" y="'+(iy+21)+'" font-family="Nunito Sans, Arial" font-size="17" font-weight="900" fill="#14213D" text-anchor="middle">+</text>';
+            svg+='</g>';iy+=q.h+IG});maxY=Math.max(maxY,iy);bx+=BW+GX})}
+      x+=c.w+GE});
+    // connectors between consecutive hitos
+    for(let i=0;i<hdr.length-1;i++){const A=hdr[i],B=hdr[i+1],y=HY+28;const ri=root?seq.indexOf(root):-1;const lab=root?(i<ri?'antes':'después'):'después';
+      svg+='<path d="M'+A.x1+' '+y+' L'+(B.x0-8)+' '+y+'" stroke="#8FA2BD" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M'+(B.x0-14)+' '+(y-6)+' L'+(B.x0-4)+' '+y+' L'+(B.x0-14)+' '+(y+6)+'" stroke="#8FA2BD" stroke-width="2.5" fill="none"/>';
+      svg+='<text x="'+((A.x1+B.x0)/2)+'" y="'+(y-9)+'" font-family="Nunito Sans, Arial" font-size="13" font-weight="700" fill="#B9C7DA" text-anchor="middle">'+lab+'</text>'}
+    hdr.forEach(h=>{const c=h.c;const main=root?c.e===root:c.isOpen;
+      svg+='<g data-act="'+(c.isOpen?'close':'open')+':'+esc(c.e.id)+'" style="cursor:pointer"><rect x="'+h.x0+'" y="'+HY+'" width="'+HW+'" height="'+c.hh+'" rx="18" fill="'+(main?'#F3F0E8':'#22385A')+'" stroke="'+(c.isOpen?'#F2A93B':'#4E6587')+'" stroke-width="2"/>'+
+        T(h.cx,HY+26,c.tl,17,800,main?'#14213D':'#F3F0E8','middle',21)+T(h.cx,HY+c.hh-12,[c.e.label],12.5,600,main?'#5B6B82':'#B9C7DA','middle',14)+
+        '<circle cx="'+(h.x1-4)+'" cy="'+(HY+4)+'" r="14" fill="#F2A93B"/><text x="'+(h.x1-4)+'" y="'+(HY+10)+'" font-family="Nunito Sans, Arial" font-size="20" font-weight="900" fill="#14213D" text-anchor="middle">'+(c.isOpen?'−':'+')+'</text></g>';
+      maxY=Math.max(maxY,HY+c.hh)});
+    W0=x-GE+40;H0=maxY+40;
+    lastSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W0+' '+H0+'" width="'+W0+'" height="'+H0+'"><rect width="100%" height="100%" fill="#0B1526"/>'+svg+'</svg>';
+    return svg};
+  const basic=seq.filter(e=>!MAPAS[e.title]);
+  openModal('<span class="chip">Mapa mental</span><h2>'+esc(root?root.title:(name||'Mi mapa'))+'</h2><p class="soft">Toca <b>+</b> en un hito para abrir sus ramas, y <b>+</b> en un recuadro para leerlo entero. Arrastra para moverte y usa los botones o los dedos para acercarte.</p>'+
+    '<div class="mmv" id="mmv"><svg id="mmS" xmlns="http://www.w3.org/2000/svg"><g id="mmG"></g></svg><div class="mmz"><button class="btn sm" id="mmIn" aria-label="Acercar">+</button><button class="btn sm" id="mmOut" aria-label="Alejar">−</button><button class="btn sm ghost" id="mmFit">Ver todo</button></div><div class="mpop" id="mpop" hidden></div></div>'+
+    '<p class="soft" id="mmNote"></p><div class="row">'+(window.claude?'':'<button class="btn sm" id="mmPng">Guardar como imagen</button>')+(root?'<button class="btn sm ghost" id="mmBack">Volver a la ficha</button>':'')+'</div>');
   md.classList.add('wide');
-  const back=md.querySelector('#mmBack');if(back)back.onclick=()=>openEvent(list[0]);
-  const png=md.querySelector('#mmPng');if(png)png.onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=2;c.width=Wd*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(img,0,0);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mapa-'+slug(D.c)+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(full)}}
+  const V=md.querySelector('#mmv'),S=md.querySelector('#mmS'),G=md.querySelector('#mmG'),pop=md.querySelector('#mpop');
+  let k=1,tx=0,ty=0;const apply=()=>G.setAttribute('transform','translate('+tx+' '+ty+') scale('+k+')');
+  const fit=()=>{const vw=V.clientWidth,vh=V.clientHeight;k=Math.min(1.2,vw/W0,vh/H0)*0.96;tx=(vw-W0*k)/2;ty=Math.max(6,(vh-H0*k)/2);apply()};
+  const zoom=(f,px,py)=>{const nk=Math.max(0.15,Math.min(4,k*f));px=px??V.clientWidth/2;py=py??V.clientHeight/2;tx=px-(px-tx)*nk/k;ty=py-(py-ty)*nk/k;k=nk;apply()};
+  const render=(refit)=>{G.innerHTML=build();const n=seq.filter(e=>!MAPAS[e.title]&&open.has(e.id));md.querySelector('#mmNote').textContent=n.length?'Aviso: '+n.map(e=>'«'+e.title+'»').join(', ')+' todavía tiene un mapa básico, hecho con su ficha. Lo iremos completando.':'';if(refit)fit()};
+  const showPop=(e,ri,ii)=>{const d=mapData(e);const r=d.ramas[ri],it=r.items[ii];pop.innerHTML='<button class="x" aria-label="Cerrar">×</button><span class="chip">'+esc(e.title)+' · '+esc(r.t)+'</span><h3>'+esc(it.s)+'</h3><p>'+esc(it.m||'')+'</p>';pop.hidden=false;pop.querySelector('.x').onclick=()=>{pop.hidden=true}};
+  const act=a=>{const [kind,id,ri,ii]=a.split(':');const e=EV.find(x=>x.id===id);if(!e)return;
+    if(kind==='open'){open.add(e.id);addLinks(e);sortSeq();render(true)}else if(kind==='close'){if(open.size>1||!root||e!==root){open.delete(e.id);render(true)}}else if(kind==='more')showPop(e,+ri,+ii)};
+  const pts=new Map();let drag=null;
+  S.addEventListener('pointerdown',ev=>{S.setPointerCapture(ev.pointerId);pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    if(pts.size===1)drag={x:ev.clientX,y:ev.clientY,tx,ty,moved:false,target:ev.target};else if(pts.size===2){const [p1,p2]=[...pts.values()];drag={pinch:true,d:Math.hypot(p1.x-p2.x,p1.y-p2.y),k,moved:true}}});
+  S.addEventListener('pointermove',ev=>{if(!pts.has(ev.pointerId)||!drag)return;pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+    if(drag.pinch&&pts.size===2){const [p1,p2]=[...pts.values()];const r=V.getBoundingClientRect();const d=Math.hypot(p1.x-p2.x,p1.y-p2.y);zoom(drag.k*d/drag.d/k,(p1.x+p2.x)/2-r.left,(p1.y+p2.y)/2-r.top)}
+    else if(!drag.pinch){const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;if(drag.moved){tx=drag.tx+dx;ty=drag.ty+dy;apply()}}});
+  const up=ev=>{pts.delete(ev.pointerId);if(drag&&!drag.moved&&!drag.pinch){const g=drag.target.closest&&drag.target.closest('[data-act]');if(g)act(g.getAttribute('data-act'))}if(!pts.size)drag=null};
+  S.addEventListener('pointerup',up);S.addEventListener('pointercancel',up);
+  S.addEventListener('wheel',ev=>{ev.preventDefault();const r=V.getBoundingClientRect();zoom(ev.deltaY<0?1.15:1/1.15,ev.clientX-r.left,ev.clientY-r.top)},{passive:false});
+  md.querySelector('#mmIn').onclick=()=>zoom(1.25);md.querySelector('#mmOut').onclick=()=>zoom(0.8);md.querySelector('#mmFit').onclick=fit;
+  const back=md.querySelector('#mmBack');if(back)back.onclick=()=>openEvent(root);
+  const png=md.querySelector('#mmPng');if(png)png.onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=2;c.width=W0*sc;c.height=H0*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(img,0,0);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mapa-'+slug(root?root.title:(name||'mapa'))+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(lastSVG.replace(/ data-act="[^"]*"/g,''))};
+  render(false);requestAnimationFrame(()=>fit())}
 function pickForMap(b){const ev=boardEvents(b);if(!ev.length)return;
-  openModal('<span class="chip">Mapa mental</span><h2>'+esc(b.name)+'</h2><p class="soft">Elige los hitos que quieras juntar en el mapa (hasta 8).</p><div class="cg" id="mmL">'+ev.map((e,i)=>'<button type="button" class="cb'+(i<8?' on':'')+'" data-id="'+esc(e.id)+'"><span>'+esc(e.title)+'</span><small>'+esc(e.label)+'</small></button>').join('')+'</div><p class="soft" id="mmN"></p><div class="row"><button class="btn sm" id="mmGo">Hacer el mapa</button><button class="btn sm ghost" id="mmB">Volver al tablón</button></div>');
-  const L=md.querySelector('#mmL'),N=md.querySelector('#mmN');const cnt=()=>{const n=L.querySelectorAll('.cb.on').length;N.textContent=n+' elegidos'+(n>8?' (máximo 8)':'');md.querySelector('#mmGo').disabled=!n||n>8};
+  openModal('<span class="chip">Mapa mental</span><h2>'+esc(b.name)+'</h2><p class="soft">Elige los hitos que quieras unir en el mapa. Saldrán en orden, de más antiguo a más reciente.</p><div class="cg" id="mmL">'+ev.map(e=>'<button type="button" class="cb on" data-id="'+esc(e.id)+'"><span>'+esc(e.title)+'</span><small>'+esc(e.label)+'</small></button>').join('')+'</div><p class="soft" id="mmN"></p><div class="row"><button class="btn sm" id="mmGo">Hacer el mapa</button><button class="btn sm ghost" id="mmB">Volver al tablón</button></div>');
+  const L=md.querySelector('#mmL'),N=md.querySelector('#mmN');const cnt=()=>{const n=L.querySelectorAll('.cb.on').length;N.textContent=n+(n===1?' elegido':' elegidos');md.querySelector('#mmGo').disabled=!n};
   L.querySelectorAll('.cb').forEach(c=>c.onclick=()=>{c.classList.toggle('on');cnt()});cnt();
   md.querySelector('#mmB').onclick=()=>openTab(b.id);
   md.querySelector('#mmGo').onclick=()=>{const ids=[...L.querySelectorAll('.cb.on')].map(c=>c.dataset.id);mindMap(ev.filter(e=>ids.includes(e.id)),b.name)}}
