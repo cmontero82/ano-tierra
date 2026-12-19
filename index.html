@@ -79,6 +79,12 @@ nav .sep{width:1px;height:32px;background:var(--line);flex:none;margin:0 4px}
 #md .cb span:nth-child(2){flex:1;font-weight:700;font-size:15px}
 #md .cb small{color:var(--soft);font-size:13px}
 #md .prop{border-top:2px solid var(--line);margin-top:18px;padding-top:6px}
+#md .seg.rz{margin-top:16px;display:flex;flex-wrap:wrap}#md .seg.rz button{flex:1 1 auto}
+#md .more .s{cursor:pointer;border-radius:4px;padding:1px 0;transition:background .15s}#md .more .s:hover{background:#ffffff10}
+#md .more .s.on{background:#F2A93B55;box-shadow:inset 0 -3px 0 #F2A93B;color:#fff}
+#md .more li.mk{list-style:none;margin-left:0;padding:6px 10px;border-left:4px solid var(--amb);background:#F2A93B14;border-radius:0 8px 8px 0}
+#md .more p.own{padding:6px 10px;border-left:4px solid #C9A7FF;background:#C9A7FF14;border-radius:0 8px 8px 0}
+#md .more .tip{margin-top:8px}
 #md .more{margin-top:16px;border-top:2px solid var(--line);padding-top:8px}
 #md .more h3{font:600 20px 'Fredoka',sans-serif;margin:16px 0 6px;color:var(--amb)}
 #md .more li{margin:6px 0 6px 20px;font-size:17px}
@@ -1243,7 +1249,7 @@ async function openEvent(e){
   openModal(chips(e)+'<h2>'+esc(e.title)+'</h2><div class="big">'+esc(fmtCos(e.t,'ms'))+'</div><p class="soft">'+esc(fmtLeft(e.t))+'</p>'+
     '<p><b>Fecha real:</b> '+esc(e.label)+(e.ya<10000&&e.ya>=1?' · hace '+nf(Math.round(e.ya))+' años':'')+'</p>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+by+
     '<p class="soft">Eón '+esc(findBand(EONS,e.ya)[2])+' · '+esc(findBand(PERS,e.ya)[2])+'</p>'+
-    '<div class="row"><button class="btn sm" id="mgo">Ver en la línea</button>'+(e.own?'<button class="btn sm ghost" id="mtab">Abrir mi tablón</button>':(SABER[e.title]||window.claude?'<button class="btn sm ghost" id="mmore">Saber más y curiosidades</button>':'')+'<button class="btn sm ghost" id="msave">'+(inBoards(e).length?'★ Guardado':'☆ Guardar')+'</button>')+(e.approved&&isOwner?'<button class="btn sm ghost" id="mdel">Borrar</button>':'')+'</div><div id="savebox" style="display:none"></div><div id="more"></div>'+
+    '<div class="row"><button class="btn sm" id="mgo">Ver en la línea</button>'+(e.own?'<button class="btn sm ghost" id="mtab">Abrir mi tablón</button>':(SABER[e.title]||window.claude?'<button class="btn sm ghost" id="mmore">'+(getRz(e)?'Saber más y mi resumen':'Saber más y curiosidades')+'</button>':'')+'<button class="btn sm ghost" id="msave">'+(inBoards(e).length?'★ Guardado':'☆ Guardar')+'</button>')+(e.approved&&isOwner?'<button class="btn sm ghost" id="mdel">Borrar</button>':'')+'</div><div id="savebox" style="display:none"></div><div id="more"></div>'+
     (a.length||b.length?'<p class="soft" style="margin-top:20px">Justo antes y después</p>'+a.map(liHtml).join('')+b.map(liHtml).join(''):''));
   md.querySelector('#mgo').onclick=()=>goTo(e,false);if(e.own)md.querySelector('#mtab').onclick=()=>openTab(e.board);else{const mm=md.querySelector('#mmore');if(mm)mm.onclick=()=>more(e);md.querySelector('#msave').onclick=()=>saveBox(e)}bindLis();
   const del=md.querySelector('#mdel');if(del)del.onclick=()=>removeAporte(e);
@@ -1337,9 +1343,9 @@ async function more(e){const box=md.querySelector('#more'),btn=md.querySelector(
   const key='more:'+e.id+':'+e.title;let cached=null;try{cached=localStorage.getItem(key)}catch(_){}
   const show=txt=>{box.innerHTML='';const wrap=document.createElement('div');wrap.className='more';String(txt).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(par=>{const el=document.createElement(/^[-•*]/.test(par)?'li':(/^curiosidades|^anécdotas|^sabías/i.test(par)?'h3':'p'));el.textContent=par.replace(/^[-•*]\s*/,'').replace(/\*\*/g,'');wrap.appendChild(el)});box.appendChild(wrap)};
   const pre=SABER[e.title];
-  if(pre){btn.style.display='none';if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(pre);return}let i=0;const step=Math.max(3,Math.ceil(pre.length/90));box.innerHTML='<p class="soft">Preparando la explicación…</p>';
-    setTimeout(function tick(){i=Math.min(pre.length,i+step);show(pre.slice(0,i));if(i<pre.length)setTimeout(tick,22)},500);return}
-  if(cached){show(cached);btn.style.display='none';return}
+  if(pre){btn.style.display='none';if(matchMedia('(prefers-reduced-motion: reduce)').matches){resumen(e,pre);return}let i=0;const step=Math.max(3,Math.ceil(pre.length/90));box.innerHTML='<p class="soft">Preparando la explicación…</p>';
+    setTimeout(function tick(){i=Math.min(pre.length,i+step);show(pre.slice(0,i));if(i<pre.length)setTimeout(tick,22);else resumen(e,pre)},500);return}
+  if(cached){btn.style.display='none';resumen(e,cached);return}
   if(!sampleP)sampleP=window.claude?.use?.('sample')||Promise.resolve(null);const sample=await sampleP;
   if(!sample){box.innerHTML='<p class="soft">Esta función necesita abrir la página con una cuenta de Claude.</p>';return}
   btn.disabled=true;btn.textContent='Escribiendo…';box.innerHTML='<p class="soft">Preparando la explicación…</p>';
@@ -1348,8 +1354,41 @@ async function more(e){const box=md.querySelector('#more'),btn=md.querySelector(
    'Acontecimiento: '+e.title+'. Fecha real: '+e.label+(e.ya>=10000?' ('+fmtReal(e.ya)+')':'')+'. Momento en el año: '+fmtCos(e.t,'ms')+'. Resumen corto: '+(e.desc||'')+'. '+
    'Formato, en texto plano sin markdown ni asteriscos: dos o tres párrafos cortos que expliquen qué pasó, por qué importa y cómo lo sabemos; después una línea que diga exactamente «Curiosidades» y debajo tres o cuatro curiosidades o anécdotas, cada una en su línea empezando por «• ». '+
    'Máximo 260 palabras. Si un dato es dudoso o discutido, dilo. No inventes cifras ni citas.';
-  try{const r=await sample(prompt,{modelTier:'default',onText:({text})=>{if(text&&text!=='Thinking...')show(text)}});show(r.text);try{localStorage.setItem(key,r.text)}catch(_){}btn.style.display='none'}
+  try{const r=await sample(prompt,{modelTier:'default',onText:({text})=>{if(text&&text!=='Thinking...')show(text)}});resumen(e,r.text);try{localStorage.setItem(key,r.text)}catch(_){}btn.style.display='none'}
   catch(err){btn.disabled=false;btn.textContent='Saber más y curiosidades';box.innerHTML='';const p=document.createElement('p');p.className='soft';p.textContent=err&&err.code==='rate_limited'?'Ahora mismo hay muchas peticiones. Prueba en un momento.':err&&err.code==='not_granted'?'No se ha dado permiso para escribir la explicación.':'No se pudo preparar la explicación.';box.appendChild(p)}}
+
+
+/* resumen: the reader underlines sentences or writes their own, saved on this device */
+const rzKey=e=>'resumen:'+e.id;
+function getRz(e){try{const v=JSON.parse(localStorage.getItem(rzKey(e))||'null');if(v&&(Array.isArray(v.hl)&&v.hl.length||v.txt))return v}catch(_){}return null}
+function units(text){const out=[];String(text).split(/\n+/).map(x=>x.trim()).filter(Boolean).forEach(par=>{
+  if(/^curiosidades$|^anécdotas|^sabías/i.test(par)){out.push({h:par});return}
+  const li=/^[-•*]/.test(par);par=par.replace(/^[-•*]\s*/,'').replace(/\*\*/g,'');
+  const ss=li?[par]:par.split(/(?<=[.!?…»])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«"0-9])/);out.push({p:ss,li})});
+  let k=0;out.forEach(u=>{if(u.p)u.ix=u.p.map(()=>k++)});return out}
+function resumen(e,text){const box=md.querySelector('#more');if(!box)return;const U=units(text);let mode=getRz(e)?'mine':'full';
+  const flat=[];U.forEach(u=>{if(u.p)u.p.forEach((x,j)=>flat[u.ix[j]]=x)});
+  const paint=()=>{const saved=(mode==='make'&&draft)||getRz(e)||{hl:[],txt:''};
+    let h='<div class="seg rz"><button type="button" data-m="full"'+(mode==='full'?' class="on"':'')+'>Todo el texto</button><button type="button" data-m="make"'+(mode==='make'?' class="on"':'')+'>Hacer el resumen</button><button type="button" data-m="mine"'+(mode==='mine'?' class="on"':'')+'>Ver mi resumen</button></div><div class="more">';
+    if(mode==='full'){U.forEach(u=>{h+=u.h?'<h3>'+esc(u.h)+'</h3>':(u.li?'<li>':'<p>')+esc(u.p.join(' '))+(u.li?'</li>':'</p>')})}
+    else if(mode==='make'){const on=new Set(saved.hl);h+='<p class="soft tip">Toca las frases más importantes para subrayarlas. Vuelve a tocar para quitarlas.</p>';
+      U.forEach(u=>{if(u.h){h+='<h3>'+esc(u.h)+'</h3>';return}h+=(u.li?'<li>':'<p>')+u.p.map((x,j)=>'<span class="s'+(on.has(u.ix[j])?' on':'')+'" data-i="'+u.ix[j]+'">'+esc(x)+'</span>').join(' ')+(u.li?'</li>':'</p>')});
+      h+='<label for="rzT">Con tus palabras (opcional)</label><textarea id="rzT" maxlength="2000" placeholder="Escribe aquí tu resumen…">'+esc(saved.txt||'')+'</textarea><div class="row"><button class="btn sm" id="rzS">Guardar resumen</button><button class="btn sm ghost" id="rzD">Borrar</button></div><p class="soft" id="rzM"></p>'}
+    else{const v=getRz(e);if(!v)h+='<p>Todavía no has hecho el resumen de este hito.</p><div class="row"><button class="btn sm" id="rzGo">Hacer el resumen</button></div>';
+      else{h+='<h3>Mi resumen</h3>';if(v.hl.length)h+=v.hl.slice().sort((a,b)=>a-b).filter(i=>flat[i]).map(i=>'<li class="mk">'+esc(flat[i])+'</li>').join('');if(v.txt)h+=v.txt.split(/\n+/).filter(Boolean).map(x=>'<p class="own">'+esc(x)+'</p>').join('');
+        h+='<p class="soft">Guardado en este dispositivo'+(v.at?' el '+new Date(v.at).toLocaleDateString('es-ES',{day:'numeric',month:'long'}):'')+'.</p><div class="row"><button class="btn sm ghost" id="rzGo">Cambiarlo</button></div>'}}
+    box.innerHTML=h+'</div>';
+    box.querySelectorAll('.rz button').forEach(b=>b.onclick=()=>{if(mode==='make')keep();mode=b.dataset.m;paint()});
+    const go=box.querySelector('#rzGo');if(go)go.onclick=()=>{mode='make';paint()};
+    box.querySelectorAll('.s').forEach(sp=>sp.onclick=()=>{sp.classList.toggle('on');const m=box.querySelector('#rzM');if(m)m.textContent='Sin guardar'});
+    const ta=box.querySelector('#rzT');if(ta)ta.oninput=()=>{box.querySelector('#rzM').textContent='Sin guardar'};
+    const sv=box.querySelector('#rzS');if(sv)sv.onclick=()=>{save();draft=null;mode='mine';paint()};
+    const dl=box.querySelector('#rzD');if(dl)dl.onclick=()=>{try{localStorage.removeItem(rzKey(e))}catch(_){}draft=null;paint()}};
+  let draft=null;
+  const cur=()=>({hl:[...box.querySelectorAll('.s.on')].map(x=>+x.dataset.i),txt:(box.querySelector('#rzT')?.value||'').trim()});
+  const keep=()=>{draft=cur()};
+  const save=()=>{const v=cur();if(!v.hl.length&&!v.txt){try{localStorage.removeItem(rzKey(e))}catch(_){}return}v.at=Date.now();try{localStorage.setItem(rzKey(e),JSON.stringify(v))}catch(_){}};
+  paint()}
 
 /* when widget (shared) */
 const WHEN_HTML='<label>¿Cuándo?</label><div class="seg"><button id="mF" class="on" type="button">Fecha</button><button id="mA" type="button">Hace…</button></div>'+
@@ -1417,7 +1456,7 @@ function openTab(id,keepScroll){const b=bOf(id);if(!b)return openTabs();const ev
   openModal('<span class="chip">Tablón</span><h2>'+esc(b.name)+'</h2>'+
     '<div class="row" style="margin-top:0"><button class="btn sm" id="tView">Ver en la línea</button><button class="btn sm ghost" id="tShare">Compartir</button><button class="btn sm ghost" id="tRen">Renombrar</button><button class="btn sm ghost" id="tDel">Borrar tablón</button><button class="btn sm ghost" id="tBack">Todos mis tablones</button></div><div id="tBox"></div>'+
     '<p class="soft" style="margin-top:18px">'+(ev.length?'En orden, de más antiguo a más reciente:':'Está vacío. Busca abajo lo que quieras añadir, o abre cualquier hito de la línea y pulsa «☆ Guardar».')+'</p>'+
-    ev.map(e=>'<div class="tb"><button class="li" data-id="'+esc(e.id)+'"><span class="dot" style="background:'+CATS[e.cat][1]+'"></span><span>'+esc(e.title)+'<br><small style="white-space:normal">'+esc(e.label)+(e.own?' · tuyo':'')+'</small></span><small>'+esc(fmtCos(e.t,'ms'))+'</small></button><button class="btn sm ghost rm" data-r="'+esc(e.id)+'" aria-label="Quitar del tablón">×</button></div>').join('')+
+    ev.map(e=>'<div class="tb"><button class="li" data-id="'+esc(e.id)+'"><span class="dot" style="background:'+CATS[e.cat][1]+'"></span><span>'+esc(e.title)+'<br><small style="white-space:normal">'+esc(e.label)+(e.own?' · tuyo':'')+(getRz(e)?' · con resumen':'')+'</small></span><small>'+esc(fmtCos(e.t,'ms'))+'</small></button><button class="btn sm ghost rm" data-r="'+esc(e.id)+'" aria-label="Quitar del tablón">×</button></div>').join('')+
     '<label for="tq">Añadir hitos de la línea</label><input id="tq" type="search" placeholder="Busca: Granada, Covadonga, Cid…" autocomplete="off"><div id="tr"></div>'+
     '<details id="tOwn"><summary>Añadir algo mío que no está en la línea</summary><label for="aT">¿Qué pasó?</label><input id="aT" maxlength="90" placeholder="Ej.: Batalla de Simancas"><label for="aD">Apunte (opcional)</label><textarea id="aD" maxlength="600"></textarea>'+WHEN_HTML+'<div id="prev">Escribe una fecha para ver dónde cae.</div><div class="row"><button class="btn sm" id="oAdd">Añadir a mi tablón</button></div><p class="soft" id="oMsg"></p><p class="soft">Esto solo lo ves tú (y a quien le compartas el tablón).</p></details>');
   md.dataset.view='tab:'+id;if(keepScroll)md.scrollTop=st;
