@@ -2075,11 +2075,11 @@ function mindMap(list,name){
   const PAL=['#F2A93B','#3FB6A8','#E07A5F','#8FB3FF','#C9A7FF','#9BE89B','#FF92B4','#7FD8E8'];
   const HW=260,BW=230,GX=22,GE=130,IG=12,PAD=12;
   const T=(x,y,lines,size,weight,fill,anchor,lh)=>lines.map((l,i)=>'<text x="'+x+'" y="'+(y+i*lh)+'" font-family="Nunito Sans, Arial, sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(l)+'</text>').join('');
-  let lastSVG='',W0=0,H0=0;
+  let lastSVG='',W0=0,H0=0,HP={};
   const build=()=>{let svg='';const cols=seq.map(e=>{const isOpen=open.has(e.id);const d=mapData(e);const tl=wrap(e.title,HW-70,'800 17px '+FF);const hh=tl.length*21+42;
       const br=isOpen?d.ramas.map((r,ri)=>{const bl=wrap(r.t,BW-2*PAD,'800 15px '+FF);const items=r.items.map((it,ii)=>{const ll=wrap(it.s,BW-26-2*PAD-(it.m?32:6),'600 13.5px '+FF);const tg=it.h?byTitle(it.h):null;const pl=tg?wrap('→ Ver: '+tg.title,BW-26-2*PAD-16,'800 12px '+FF):null;return {it,ll,tg,pl,ph:pl?pl.length*15+10:0,h:ll.length*18+2*PAD-2+(pl?pl.length*15+18:0),ri,ii}});return {r,bl,bh:bl.length*19+2*PAD,items,col:PAL[ri%PAL.length]}}):[];
       const w=isOpen?Math.max(HW,br.length*BW+(br.length-1)*GX):HW;return {e,d,isOpen,tl,hh,br,w}});
-    let x=40;const HY=30;let maxY=0;const hdr=[];const lks=[];
+    let x=40;const HY=42;let maxY=0;const hdr=[];const lks=[];
     cols.forEach((c,ci)=>{const cx=x+c.w/2;hdr.push({cx,x0:cx-HW/2,x1:cx+HW/2,c});
       if(c.isOpen){let bx=cx-(c.br.length*BW+(c.br.length-1)*GX)/2;const BY=HY+c.hh+60;
         c.br.forEach(b=>{const bcx=bx+BW/2;svg+='<path d="M'+cx+' '+(HY+c.hh)+' C'+cx+' '+(HY+c.hh+35)+' '+bcx+' '+(BY-35)+' '+bcx+' '+BY+'" stroke="'+b.col+'" stroke-width="3" fill="none"/>';
@@ -2087,13 +2087,12 @@ function mindMap(list,name){
           let iy=BY+b.bh+22;const lineX=bx+14;
           b.items.forEach(q=>{svg+='<path d="M'+lineX+' '+(iy-22)+' L'+lineX+' '+(iy+q.h/2)+' L'+(bx+26)+' '+(iy+q.h/2)+'" stroke="'+b.col+'" stroke-width="2" fill="none" opacity=".7"/>';
             svg+='<g'+(q.it.m?' data-act="more:'+esc(c.e.id)+':'+q.ri+':'+q.ii+'" style="cursor:pointer"':'')+'><rect x="'+(bx+26)+'" y="'+iy+'" width="'+(BW-26)+'" height="'+q.h+'" rx="10" fill="#13223A" stroke="'+b.col+'" stroke-opacity=".6"/>'+T(bx+26+PAD,iy+PAD+12,q.ll,13.5,600,'#E9EEF5','start',18);
-            if(q.tg){const py=iy+q.h-q.ph-8,px=bx+26+PAD;svg+='<g data-act="link:'+esc(q.tg.id)+'" style="cursor:pointer"><rect x="'+px+'" y="'+py+'" width="'+(BW-26-2*PAD)+'" height="'+q.ph+'" rx="8" fill="'+b.col+'" fill-opacity=".22" stroke="'+b.col+'"/>'+T(px+8,py+16,q.pl,12,800,b.col,'start',15)+'</g>';lks.push({x0:bx+26,x1:bx+BW,y:py+q.ph/2,id:q.tg.id,col:b.col,from:c.e.id})}
+            if(q.tg){const py=iy+q.h-q.ph-8,px=bx+26+PAD;svg+='<g data-act="link:'+esc(q.tg.id)+'" style="cursor:pointer"><rect x="'+px+'" y="'+py+'" width="'+(BW-26-2*PAD)+'" height="'+q.ph+'" rx="8" fill="'+b.col+'" fill-opacity=".22" stroke="'+b.col+'"/>'+T(px+8,py+16,q.pl,12,800,b.col,'start',15)+'</g>';lks.push({x0:bx+26,x1:bx+BW,g0:bx-GX/2,g1:bx+BW+GX/2,y:py+q.ph/2,id:q.tg.id,col:b.col,from:c.e.id})}
             if(q.it.m)svg+='<circle cx="'+(bx+BW-16)+'" cy="'+(iy+16)+'" r="11" fill="'+b.col+'"/><text x="'+(bx+BW-16)+'" y="'+(iy+21)+'" font-family="Nunito Sans, Arial" font-size="17" font-weight="900" fill="#14213D" text-anchor="middle">+</text>';
             svg+='</g>';iy+=q.h+IG});maxY=Math.max(maxY,iy);bx+=BW+GX})}
       x+=c.w+GE});
-    let lsvg='';for(const l of lks){const hi=hdr.findIndex(h=>h.c.e.id===l.id),fi=hdr.findIndex(h=>h.c.e.id===l.from);const H=hdr[hi];if(!H||Math.abs(hi-fi)<2)continue;const left=H.cx<l.x0;const sx=left?l.x0:l.x1,ex=H.cx,ey=HY+H.c.hh;const mx=left?sx-60:sx+60;
-      lsvg+='<path d="M'+sx+' '+l.y+' C'+mx+' '+l.y+' '+ex+' '+(ey+120)+' '+ex+' '+ey+'" stroke="'+l.col+'" stroke-width="2.5" stroke-dasharray="3 5" fill="none" opacity=".85"/><circle cx="'+ex+'" cy="'+ey+'" r="5" fill="'+l.col+'"/>'}
-    svg=lsvg+svg;
+    let lsvg='',li=0;for(const l of lks){const hi=hdr.findIndex(h=>h.c.e.id===l.id),fi=hdr.findIndex(h=>h.c.e.id===l.from);const H=hdr[hi];if(!H||Math.abs(hi-fi)<2)continue;const left=hi<fi;const sx=left?l.x0:l.x1,gx=left?l.g0:l.g1,ex=H.cx+(left?16:-16)*(li%3),ly=HY-8-7*(li%3);li++;
+      const dd='M'+sx+' '+l.y+' L'+gx+' '+l.y+' L'+gx+' '+ly+' L'+ex+' '+ly+' L'+ex+' '+(HY-2);lsvg+='<path d="'+dd+'" stroke="#0B1526" stroke-width="8" fill="none" stroke-linejoin="round"/><path d="'+dd+'" stroke="'+l.col+'" stroke-width="3" stroke-dasharray="9 5" fill="none" stroke-linejoin="round"/><path d="M'+(ex-6)+' '+(HY-10)+' L'+ex+' '+(HY-2)+' L'+(ex+6)+' '+(HY-10)+'" stroke="'+l.col+'" stroke-width="3" fill="none"/><circle cx="'+sx+'" cy="'+l.y+'" r="5" fill="'+l.col+'"/>'}
     // connectors between consecutive hitos
     for(let i=0;i<hdr.length-1;i++){const A=hdr[i],B=hdr[i+1],y=HY+28;const ri=root?seq.indexOf(root):-1;const lab=root?(i<ri?'antes':'después'):'después';
       svg+='<path d="M'+A.x1+' '+y+' L'+(B.x0-8)+' '+y+'" stroke="#8FA2BD" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M'+(B.x0-14)+' '+(y-6)+' L'+(B.x0-4)+' '+y+' L'+(B.x0-14)+' '+(y+6)+'" stroke="#8FA2BD" stroke-width="2.5" fill="none"/>';
@@ -2103,7 +2102,7 @@ function mindMap(list,name){
         T(h.cx,HY+26,c.tl,17,800,main?'#14213D':'#F3F0E8','middle',21)+T(h.cx,HY+c.hh-12,[c.e.label],12.5,600,main?'#5B6B82':'#B9C7DA','middle',14)+
         '<circle cx="'+(h.x1-4)+'" cy="'+(HY+4)+'" r="14" fill="#F2A93B"/><text x="'+(h.x1-4)+'" y="'+(HY+10)+'" font-family="Nunito Sans, Arial" font-size="20" font-weight="900" fill="#14213D" text-anchor="middle">'+(c.isOpen?'−':'+')+'</text></g>';
       maxY=Math.max(maxY,HY+c.hh)});
-    W0=x-GE+40;H0=maxY+40;
+    svg+=lsvg;HP={};hdr.forEach(h=>{HP[h.c.e.id]={cx:h.cx,y:HY}});W0=x-GE+40;H0=maxY+40;
     lastSVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W0+' '+H0+'" width="'+W0+'" height="'+H0+'"><rect width="100%" height="100%" fill="#0B1526"/>'+svg+'</svg>';
     return svg};
   const basic=seq.filter(e=>!MAPAS[e.title]);
@@ -2115,10 +2114,10 @@ function mindMap(list,name){
   let k=1,tx=0,ty=0;const apply=()=>G.setAttribute('transform','translate('+tx+' '+ty+') scale('+k+')');
   const fit=()=>{const vw=V.clientWidth,vh=V.clientHeight;k=Math.min(1.2,vw/W0,vh/H0)*0.96;tx=(vw-W0*k)/2;ty=Math.max(6,(vh-H0*k)/2);apply()};
   const zoom=(f,px,py)=>{const nk=Math.max(0.15,Math.min(4,k*f));px=px??V.clientWidth/2;py=py??V.clientHeight/2;tx=px-(px-tx)*nk/k;ty=py-(py-ty)*nk/k;k=nk;apply()};
-  const render=(refit)=>{G.innerHTML=build();const n=seq.filter(e=>!MAPAS[e.title]&&open.has(e.id));md.querySelector('#mmNote').textContent=n.length?'Aviso: '+n.map(e=>'«'+e.title+'»').join(', ')+' todavía tiene un mapa básico, hecho con su ficha. Lo iremos completando.':'';if(refit)fit()};
+  const render=(refit,focus)=>{G.innerHTML=build();const n=seq.filter(e=>!MAPAS[e.title]&&open.has(e.id));md.querySelector('#mmNote').textContent=n.length?'Aviso: '+n.map(e=>'«'+e.title+'»').join(', ')+' todavía tiene un mapa básico, hecho con su ficha. Lo iremos completando.':'';if(focus&&HP[focus]){const vw=V.clientWidth;tx=vw/2-HP[focus].cx*k;ty=50-HP[focus].y*k;apply()}else if(refit)fit()};
   const showPop=(e,ri,ii)=>{const d=mapData(e);const r=d.ramas[ri],it=r.items[ii];pop.innerHTML='<button class="x" aria-label="Cerrar">×</button><span class="chip">'+esc(e.title)+' · '+esc(r.t)+'</span><h3>'+esc(it.s)+'</h3><p>'+esc(it.m||'')+'</p>';pop.hidden=false;pop.querySelector('.x').onclick=()=>{pop.hidden=true}};
   const act=a=>{const [kind,id,ri,ii]=a.split(':');const e=EV.find(x=>x.id===id);if(!e)return;
-    if(kind==='open'){open.add(e.id);addLinks(e);sortSeq();render(true)}else if(kind==='close'){if(open.size>1||!root||e!==root){open.delete(e.id);render(true)}}else if(kind==='more')showPop(e,+ri,+ii);else if(kind==='link'){if(!seq.includes(e))seq.push(e);open.add(e.id);sortSeq();render(true)}};
+    if(kind==='open'){open.add(e.id);addLinks(e);sortSeq();render(false,e.id)}else if(kind==='close'){if(open.size>1||!root||e!==root){open.delete(e.id);render(false,e.id)}}else if(kind==='more')showPop(e,+ri,+ii);else if(kind==='link'){if(!seq.includes(e))seq.push(e);open.add(e.id);sortSeq();render(false,e.id)}};
   const pts=new Map();let drag=null;
   S.addEventListener('pointerdown',ev=>{S.setPointerCapture(ev.pointerId);pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(pts.size===1)drag={x:ev.clientX,y:ev.clientY,tx,ty,moved:false,target:ev.target};else if(pts.size===2){const [p1,p2]=[...pts.values()];drag={pinch:true,d:Math.hypot(p1.x-p2.x,p1.y-p2.y),k,moved:true}}});
@@ -2131,7 +2130,7 @@ function mindMap(list,name){
   md.querySelector('#mmIn').onclick=()=>zoom(1.25);md.querySelector('#mmOut').onclick=()=>zoom(0.8);md.querySelector('#mmFit').onclick=fit;
   const back=md.querySelector('#mmBack');if(back)back.onclick=()=>openEvent(root);
   const png=md.querySelector('#mmPng');if(png)png.onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=2;c.width=W0*sc;c.height=H0*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(img,0,0);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mapa-'+slug(root?root.title:(name||'mapa'))+'.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)})};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(lastSVG.replace(/ data-act="[^"]*"/g,''))};
-  render(false);requestAnimationFrame(()=>fit())}
+  render(false);requestAnimationFrame(()=>{if(root){k=Math.max(0.45,Math.min(1,V.clientWidth/1100));render(false,root.id)}else fit()})}
 function pickForMap(b){const ev=boardEvents(b);if(!ev.length)return;
   openModal('<span class="chip">Mapa mental</span><h2>'+esc(b.name)+'</h2><p class="soft">Elige los hitos que quieras unir en el mapa. Saldrán en orden, de más antiguo a más reciente.</p><div class="cg" id="mmL">'+ev.map(e=>'<button type="button" class="cb on" data-id="'+esc(e.id)+'"><span>'+esc(e.title)+'</span><small>'+esc(e.label)+'</small></button>').join('')+'</div><p class="soft" id="mmN"></p><div class="row"><button class="btn sm" id="mmGo">Hacer el mapa</button><button class="btn sm ghost" id="mmB">Volver al tablón</button></div>');
   const L=md.querySelector('#mmL'),N=md.querySelector('#mmN');const cnt=()=>{const n=L.querySelectorAll('.cb.on').length;N.textContent=n+(n===1?' elegido':' elegidos');md.querySelector('#mmGo').disabled=!n};
