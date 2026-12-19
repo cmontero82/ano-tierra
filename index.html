@@ -1523,8 +1523,8 @@ function mindMap(list,name){
   const HW=260,BW=230,GX=22,GE=130,IG=12,PAD=12;
   const T=(x,y,lines,size,weight,fill,anchor,lh)=>lines.map((l,i)=>'<text x="'+x+'" y="'+(y+i*lh)+'" font-family="Nunito Sans, Arial, sans-serif" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'" text-anchor="'+anchor+'">'+esc(l)+'</text>').join('');
   let lastSVG='',W0=0,H0=0;
-  const build=()=>{let svg='';const cols=seq.map(e=>{const isOpen=open.has(e.id);const d=mapData(e);const tl=wrap(e.title,HW-28,'800 17px '+FF);const hh=tl.length*21+42;
-      const br=isOpen?d.ramas.map((r,ri)=>{const bl=wrap(r.t,BW-2*PAD,'800 15px '+FF);const items=r.items.map((it,ii)=>{const ll=wrap(it.s,BW-2*PAD-(it.m?22:0),'600 13.5px '+FF);return {it,ll,h:ll.length*18+2*PAD-2,ri,ii}});return {r,bl,bh:bl.length*19+2*PAD,items,col:PAL[ri%PAL.length]}}):[];
+  const build=()=>{let svg='';const cols=seq.map(e=>{const isOpen=open.has(e.id);const d=mapData(e);const tl=wrap(e.title,HW-70,'800 17px '+FF);const hh=tl.length*21+42;
+      const br=isOpen?d.ramas.map((r,ri)=>{const bl=wrap(r.t,BW-2*PAD,'800 15px '+FF);const items=r.items.map((it,ii)=>{const ll=wrap(it.s,BW-26-2*PAD-(it.m?32:6),'600 13.5px '+FF);return {it,ll,h:ll.length*18+2*PAD-2,ri,ii}});return {r,bl,bh:bl.length*19+2*PAD,items,col:PAL[ri%PAL.length]}}):[];
       const w=isOpen?Math.max(HW,br.length*BW+(br.length-1)*GX):HW;return {e,d,isOpen,tl,hh,br,w}});
     let x=40;const HY=30;let maxY=0;const hdr=[];
     cols.forEach((c,ci)=>{const cx=x+c.w/2;hdr.push({cx,x0:cx-HW/2,x1:cx+HW/2,c});
